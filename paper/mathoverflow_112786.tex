@@ -1,0 +1,895 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\shriek}{\mathord{\char33}}
+\newcommand{\leandecl}[2]{\texttt{#1} (\texttt{Math\allowbreak over\allowbreak flow\allowbreak 112786.\allowbreak lean\allowbreak\#\allowbreak L#2})}
+
+\title[Injective Dimension and Flat Resolutions of $\mathcal{O}_X$-Modules]{Global Injective Dimension, Finite Flat Resolutions, and\\Homological Regularity for Arbitrary Sheaves of\\$\mathcal{O}_X$-Modules on Regular Noetherian Schemes}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 14F06; Secondary 13D05, 18G10.}
+\keywords{Regular Noetherian scheme, sheaf of modules, global injective dimension, flat resolution, Auslander--Buchsbaum--Serre theorem, Grothendieck vanishing, local cohomology with closed supports, extension by zero, skyscraper sheaf, character-module duality.}
+
+\begin{document}
+
+\begin{abstract}
+Let $X$ be a regular Noetherian scheme of finite Krull dimension and let $\mathrm{Mod}(\mathcal{O}_X)$ denote the Grothendieck abelian category of all, not necessarily quasi-coherent, sheaves of $\mathcal{O}_X$-modules on the Zariski site of $X$. This paper proves unconditionally---without separatedness, affineness, equicharacteristic, or quasi-coherence hypotheses---that every sheaf $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ has finite injective dimension in $\mathrm{Mod}(\mathcal{O}_X)$. Whenever $\dim X \le d$ for an integer $d \ge 0$, every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ satisfies $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le 2d$, and when $\dim X = d$ the global injective dimension $D(X) := \sup_{\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)} \mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M})$ satisfies $d \le D(X) \le 2d$. Sharp low-dimensional and local evaluations show that the $\mathcal{O}_X$-module structure enforces strict cancellation below $2d$: $D(X) = 0$ for every regular Noetherian scheme with $\dim X = 0$; $D(X) = 1$ for every regular Noetherian scheme with $\dim X = 1$, covering $\mathrm{Spec}\,\mathbb{Z}$, all Dedekind spectra, and all regular Noetherian curves; $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,R})}(\mathcal{M}) \le 2d - 1$ for every regular local ring $R$ with $\dim R \le d$ and $d \ge 1$; $D(\mathrm{Spec}\,R) = 2$ for every two-dimensional regular local ring $R$; and on the arithmetic curve $\mathrm{Spec}\,\mathbb{Z}$ there is a strict separation $D(\mathrm{Spec}\,\mathbb{Z}) = 1 < 2 = \sup_{\mathcal{F} \in \mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)} \mathrm{id}_{\mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)}(\mathcal{F})$, witnessed by the open extension by zero of the constant sheaf $\mathbb{Z}$ from $D(6)$. In addition, Pontryagin--Lambek character-module duality proves that on any regular scheme whose stalks have Krull dimension at most $d$, every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ admits a flat resolution of length at most $d$ in $\mathrm{Mod}(\mathcal{O}_X)$ without any global Noetherian assumption. Finally, combining skyscraper injective-dimension transfer and stalkwise character-module descent over Noetherian local rings with the homological criterion for local regularity shows that for every Noetherian scheme $X$ of finite Krull dimension, regularity of $X$ is equivalent to each of four global homological finiteness conditions on $\mathrm{Mod}(\mathcal{O}_X)$: pointwise finite injective dimension, uniformly bounded injective dimension, pointwise existence of finite flat resolutions, and uniformly bounded flat resolution length.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background and statement of the problem}\label{subsec:bg}
+
+Let $X = (|X|, \mathcal{O}_X)$ be a scheme and let $\mathrm{Mod}(\mathcal{O}_X)$ denote the abelian category of all sheaves of $\mathcal{O}_X$-modules on the underlying Zariski topological space $|X|$. The category $\mathrm{Mod}(\mathcal{O}_X)$ is a Grothendieck abelian category and therefore possesses enough injectives \cite[Th\'eor\`eme~1.10.1]{Gro57}, so every object $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ has a well-defined injective dimension
+\begin{equation}\label{eq:id-range}
+\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \in \{-\infty\} \cup \mathbb{N} \cup \{+\infty\},
+\end{equation}
+with $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) = -\infty$ if and only if $\mathcal{M} = 0$, while for integers $n \ge 0$ one has $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$ if and only if $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) = 0$ for every $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$ and every $q \ge n + 1$. A scheme $X$ is called \emph{regular} if for every point $x \in X$ the stalk $\mathcal{O}_{X, x}$ is a regular local ring (that is, a Noetherian local ring whose maximal ideal $\mathfrak{m}_x$ is generated by $\dim \mathcal{O}_{X, x}$ elements), and $X$ is said to have \emph{finite Krull dimension} if its topological Krull dimension $\dim X \in \{-\infty\} \cup \mathbb{N} \cup \{+\infty\}$ satisfies $\dim X \ne +\infty$ (with $\dim \emptyset = -\infty$).
+
+For \emph{quasi-coherent} $\mathcal{O}_X$-modules on a regular Noetherian scheme $X$ of finite Krull dimension $d \ge 0$, the classical theory in Hartshorne's \emph{Residues and Duality} \cite[Chapter~II, Section~7]{Har66} completely determines the injective dimension: every quasi-coherent $\mathcal{O}_X$-module embeds into a direct sum of indecomposable injective sheaves $j_{x, *}(E(k(x)))$, where $E(k(x))$ is an injective hull of the residue field $k(x)$ over $\mathcal{O}_{X, x}$; every injective object of $\mathrm{Qcoh}(X)$ remains injective in the ambient category $\mathrm{Mod}(\mathcal{O}_X)$ \cite[Lemma~II.7.16 and Theorem~II.7.18]{Har66}; and the Auslander--Buchsbaum--Serre theorem on each stalk yields $\mathrm{id}_{\mathrm{Qcoh}(X)}(\mathcal{M}) = \mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le d$ for every $\mathcal{M} \in \mathrm{Qcoh}(X)$, whence $\mathrm{gldim}\,\mathrm{Qcoh}(X) = d$; see also Bass \cite{Bas62,Bas63}, Enochs and Estrada \cite{EE05}, Krause \cite{Kra05}, Christensen, Estrada, and Thompson \cite{CET21}, and Positselski and Schn\"urer \cite{PS21}.
+
+Once quasi-coherence is dropped, however, all three ingredients of the quasi-coherent argument fail simultaneously:
+
+\begin{enumerate}
+\item \emph{Failure of local Noetherianity and lack of projectives.} Even on $X = \mathrm{Spec}\,R$ with $R$ a discrete valuation ring, the category $\mathrm{Mod}(\mathcal{O}_X)$ is not locally Noetherian (it contains open extensions by zero $j_{U, \shriek}(\mathcal{O}_U)$ that fail to be quasi-coherent) and in general lacks enough projectives.
+\item \emph{Failure of stalkwise detection of injectivity and global $\mathrm{Ext}$.} For an arbitrary first variable $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$---such as $j_{U, \shriek}(\mathcal{O}_U)$ or a closed-support truncation $\mathcal{C}_Z(\widetilde{N})$ with $N$ infinitely generated---the global group $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M})$ cannot be reconstructed from the stalk groups $\mathrm{Ext}^q_{\mathcal{O}_{X, x}}(\mathcal{H}_x, \mathcal{M}_x)$, because global Zariski cohomology and local cohomology with closed supports mix nontrivially with stalkwise module extensions. In particular, an open extension by zero $\mathcal{M} = j_{U, \shriek}(\mathcal{O}_U)$ has stalks equal only to $\mathcal{O}_{X, x}$ (for $x \in U$) or $0$ (for $x \notin U$), yet fails to be quasi-coherent and admits no decomposition into quasi-coherent injectives.
+\item \emph{Failure of the associated-sheaf functor $\widetilde{(-)}$ to exhaust $\mathrm{Mod}(\mathcal{O}_X)$.} On an affine scheme $X = \mathrm{Spec}\,A$, the global-sections and associated-sheaf equivalence identifies $A$-modules only with $\mathrm{Qcoh}(X)$, so the Auslander--Buchsbaum--Serre bound $\mathrm{gldim}(A) \le d$ does not directly bound $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M})$ for non-quasi-coherent $\mathcal{M}$.
+\end{enumerate}
+
+In \emph{Residues and Duality} \cite[Chapter~II, Section~7, p.~136]{Har66}, Hartshorne discusses finite injective resolutions on regular Noetherian schemes of finite dimension in the context of derived categories and global duality. Motivated by that passage, Olaf Schnuerer posed the following problem on MathOverflow on November 18, 2012 \cite{Sch12}: for a regular Noetherian scheme $X$ of finite Krull dimension, determine whether every (not necessarily quasi-coherent) sheaf of $\mathcal{O}_X$-modules has finite injective dimension in $\mathrm{Mod}(\mathcal{O}_X)$, and whether every sheaf of $\mathcal{O}_X$-modules admits a finite resolution by flat $\mathcal{O}_X$-modules. The problem remained open without an answer: a 2019 comment by S\'andor Kov\'acs recalled only Serre's classical theorem for modules over a regular local ring \cite{Ser56}, and the later article of Positselski and Schn\"urer \cite{PS21} recorded $\mathrm{gldim}\,\mathrm{Qcoh}(X) = d$ for quasi-coherent sheaves without settling the ambient non-quasi-coherent category $\mathrm{Mod}(\mathcal{O}_X)$.
+
+\subsection{Summary of main theorems}\label{subsec:summary}
+
+This paper answers both parts of the question of Olaf Schnuerer \cite{Sch12} affirmatively in full generality, establishes explicit quantitative global injective dimension bounds together with sharp low-dimensional, local, and arithmetic evaluations, proves the optimal global flat-resolution bound of length $d$, and gives a five-way homological characterization of regularity for finite-dimensional Noetherian schemes in $\mathrm{Mod}(\mathcal{O}_X)$. Throughout, $X$ denotes an arbitrary scheme (no separatedness, affineness, or base-field hypothesis is imposed), and
+\begin{equation}\label{eq:global-D}
+D(X) := \sup_{\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)} \mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \in \{-\infty\} \cup \mathbb{N} \cup \{+\infty\}
+\end{equation}
+denotes the global injective dimension of $\mathrm{Mod}(\mathcal{O}_X)$. Regularity and finite Krull dimension correspond to the predicates \leandecl{Is\allowbreak Regular\allowbreak Scheme}{58} and \leandecl{Has\allowbreak Finite\allowbreak Krull\allowbreak Dim}{62}; all declaration identifiers and line anchors refer to the \texttt{Mathoverflow\allowbreak 112786} namespace in \texttt{Mathoverflow\allowbreak 112786.\allowbreak lean}, summarized in Table~\ref{tab:decls}.
+
+\begin{theorem}[{Finite injective dimension and explicit $2d$ bound}]\label{thm:main-2d}
+Let $X$ be a regular Noetherian scheme of finite Krull dimension.
+\begin{enumerate}
+\item For every integer $d \ge 0$ with $\dim X \le d$ and every (not necessarily quasi-coherent) sheaf $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$,
+\begin{equation}\label{eq:2d-bound}
+\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le 2d.
+\end{equation}
+\item If $\dim X = d \in \mathbb{N}$, then the global injective dimension of $\mathrm{Mod}(\mathcal{O}_X)$ satisfies
+\begin{equation}\label{eq:d-2d-sandwich}
+d \le D(X) \le 2d.
+\end{equation}
+\item In particular (including the empty scheme $X = \emptyset$, where $\dim X = -\infty$ and $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) = -\infty$), every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ satisfies $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \ne +\infty$.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main-2d} decouples the topological dimension of $|X|$ from the homological dimension of affine coordinate rings by working contravariantly in the first variable of $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M})$. Open extension by zero $j_{U, \shriek} : \mathrm{Mod}(\mathcal{O}_U) \to \mathrm{Mod}(\mathcal{O}_X)$ and closed-support truncation $\mathcal{C}_Z(\mathcal{H}) := \mathrm{coker}\bigl(j_{U, \shriek}(\mathcal{H}|_U) \to \mathcal{H}\bigr)$ ($Z = X \setminus U$) first reduce along a finite affine open cover of $X$ to an affine regular Noetherian scheme $X = \mathrm{Spec}\,A$ with $\dim A \le d$. On $\mathrm{Spec}\,A$, an arbitrary test sheaf $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$ is filtered by prime-ideal height: if $\mathcal{H}_{\mathfrak{q}} = 0$ for all $\mathrm{ht}(\mathfrak{q}) < c$, Noetherianity forces every local section of $\mathcal{H}$ to have nonzero germ at only finitely many primes $\mathfrak{p}$ of height $c$, so the canonical morphism
+\begin{equation}\label{eq:height-map}
+\psi : \mathcal{H} \longrightarrow \bigoplus_{\mathrm{ht}(\mathfrak{p}) = c} i_{\mathfrak{p}, *}(\mathcal{H}_{\mathfrak{p}})
+\end{equation}
+into the Noetherian direct sum of skyscraper modules is an isomorphism at all primes of height at most $c$, with kernel and cokernel supported in height at least $c + 1$. This finite $(d + 1)$-step codimension devissage reduces $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$ across all test sheaves $\mathcal{H}$ to the vanishing $\mathrm{Ext}^q_{\mathcal{O}_X}(i_{\mathfrak{p}, *}(N), \mathcal{M}) = 0$ ($q \ge n + 1$) for single skyscraper modules $i_{\mathfrak{p}, *}(N)$ with $N \in \mathrm{Mod}(\mathcal{O}_{X, \mathfrak{p}})$. The structural bridge (Lemma~\ref{lem:sky-qcoh}) is the canonical isomorphism
+\begin{equation}\label{eq:sky-bridge}
+i_{\mathfrak{p}, *}(N) \;\cong\; \mathcal{C}_{V(\mathfrak{p})}\bigl(\widetilde{N_A}\bigr),
+\end{equation}
+where $N_A = \Gamma(X, i_{\mathfrak{p}, *}(N))$ is $N$ viewed as an $A$-module by restriction of scalars and $V(\mathfrak{p}) = X \setminus U_{\mathfrak{p}}$ is the irreducible closed subset defined by $\mathfrak{p}$. Since $A$ is a regular Noetherian ring with $\dim A \le d$, Corollary~\ref{cor:abs-global} gives $\mathrm{pd}_A(N_A) \le d$. Applying the exact coproduct-preserving functor $\mathcal{C}_{V(\mathfrak{p})}(\widetilde{-})$ to a projective resolution of $N_A$ of length at most $d$ resolves $i_{\mathfrak{p}, *}(N)$ by direct summands of coproducts of $\mathcal{C}_{V(\mathfrak{p})}(\mathcal{O}_X)$. Comparing $\mathrm{Ext}^r_{\mathcal{O}_X}(\mathcal{C}_{V(\mathfrak{p})}(\mathcal{O}_X), \mathcal{M})$ with local sheaf cohomology $\mathrm{Ext}^r_{\mathrm{Ab}(|X|)}(\mathcal{C}_{V(\mathfrak{p})}(\mathbb{Z}_{|X|}), \mathrm{fgt}(\mathcal{M}))$ through flasqueness of injective $\mathcal{O}_X$-modules and applying Grothendieck's local vanishing theorem (Theorem~\ref{thm:grothendieck}(1)) yields $\mathrm{Ext}^q_{\mathcal{O}_X}(i_{\mathfrak{p}, *}(N), \mathcal{M}) = 0$ for all $q \ge 2d + 1$.
+
+A natural follow-up question to Theorem~\ref{thm:main-2d} is whether the upper bound $2d$ is already attained in dimension $d = 1$ (for example on $\mathrm{Spec}\,\mathbb{Z}$, $\mathbb{A}^1_k$, or $\mathbb{P}^1_k$) or on spectra of regular local rings $\mathrm{Spec}\,R$. In contrast with sheaves of abelian groups, the $\mathcal{O}_X$-module structure enforces divisibility of generic skyscraper quotients and global acyclicity of $\mathcal{O}_{\mathrm{Spec}\,R}$ over a local ring, forcing $D(X)$ strictly below $2d$ throughout these regimes.
+
+\begin{theorem}[{Sharp low-dimensional global dimensions, local $2d - 1$ bound, and the $\mathrm{Spec}\,\mathbb{Z}$ separation}]\label{thm:sharp}
+The global injective dimension $D(X)$ satisfies the following evaluations and bounds.
+\begin{enumerate}
+\item \emph{(Dimension zero.)} For every regular Noetherian scheme $X$ with $\dim X = 0$, one has $D(X) = 0$; every $\mathcal{O}_X$-module is injective.
+\item \emph{(Universal dimension-one evaluation.)} For every regular Noetherian scheme $X$ with $\dim X \le 1$ and every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$, one has $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le 1$. Consequently, for every regular Noetherian scheme $X$ with $\dim X = 1$ (including $\mathrm{Spec}\,\mathbb{Z}$, the spectrum of every Dedekind domain, and every regular Noetherian curve, affine or proper, separated or not),
+\begin{equation}\label{eq:dim1}
+D(X) = 1.
+\end{equation}
+\item \emph{(Sharpened local bound.)} For every regular local ring $R$ with $\dim R \le d$ and $d \ge 1$ and every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,R})$,
+\begin{equation}\label{eq:local-2d-1}
+\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,R})}(\mathcal{M}) \le 2d - 1.
+\end{equation}
+\item \emph{(Exact two-dimensional local global dimension.)} For every regular local ring $R$ with $\dim R = 2$ (equicharacteristic or mixed-characteristic, complete or not),
+\begin{equation}\label{eq:local-dim2}
+D(\mathrm{Spec}\,R) = 2.
+\end{equation}
+\item \emph{(Arithmetic module-versus-abelian separation on $\mathrm{Spec}\,\mathbb{Z}$.)} On $X = \mathrm{Spec}\,\mathbb{Z}$, the categories $\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,\mathbb{Z}})$ and $\mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)$ have strictly distinct global injective dimensions:
+\begin{equation}\label{eq:specZ-sep}
+D(\mathrm{Spec}\,\mathbb{Z}) = 1 \;<\; 2 = \sup_{\mathcal{F} \in \mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)} \mathrm{id}_{\mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)}(\mathcal{F}).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Part~(5) isolates the exact algebraic mechanism separating $\mathrm{Mod}(\mathcal{O}_X)$ from $\mathrm{Ab}(|X|)$. On the open subset $U_6 = D(6) = \mathrm{Spec}\,\mathbb{Z} \setminus \{(2), (3)\}$, the abelian sheaf $\mathcal{F}_6 = j_{U_6, \shriek}(\mathbb{Z}_{U_6})$ has $H^1(|\mathrm{Spec}\,\mathbb{Z}|, \mathcal{F}_6) \cong (\mathbb{Z} \oplus \mathbb{Z}) / \Delta(\mathbb{Z}) \cong \mathbb{Z}$, which is not $2$-divisible and forces $\mathrm{Ext}^2_{\mathrm{Ab}}((\mathbb{Z}/2\mathbb{Z})_{|X|}, \mathcal{F}_6) \ne 0$, yielding $\mathrm{id}_{\mathrm{Ab}}(\mathcal{F}_6) = 2$. By contrast, its $\mathcal{O}_X$-module counterpart $j_{U_6, \shriek}(\mathcal{O}_{U_6})$ satisfies $H^1(\mathrm{Spec}\,\mathbb{Z}, j_{U_6, \shriek}(\mathcal{O}_{U_6})) \cong (\mathbb{Z}_{(2)} \oplus \mathbb{Z}_{(3)}) / \Delta(\mathbb{Z})$, which is divisible over $\mathbb{Z}$ by the Chinese remainder theorem and fits into the length-$1$ injective resolution
+\[
+0 \longrightarrow j_{U_6, \shriek}(\mathcal{O}_{U_6}) \longrightarrow i_{(0), *}(\mathbb{Q}) \longrightarrow i_{(2), *}(\mathbb{Q}) \oplus i_{(3), *}(\mathbb{Q}) \oplus \bigoplus_{p \ge 5} i_{(p), *}(\mathbb{Q}/\mathbb{Z}_{(p)}) \longrightarrow 0.
+\]
+
+The second question of Olaf Schnuerer \cite{Sch12} admits an affirmative answer with the optimal bound $d$ and with no global Noetherian assumption in its stalkwise form. A sheaf $\mathcal{F} \in \mathrm{Mod}(\mathcal{O}_X)$ is \emph{flat} if every stalk $\mathcal{F}_x$ is a flat $\mathcal{O}_{X, x}$-module; recursively, $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ \emph{admits a flat resolution of length at most $n$} if either $n = 0$ and $\mathcal{M}$ is flat, or $n = m + 1$ and there exists a short exact sequence $0 \to \mathcal{K} \to \mathcal{F} \to \mathcal{M}' \to 0$ in $\mathrm{Mod}(\mathcal{O}_X)$ with $\mathcal{M}' \cong \mathcal{M}$, $\mathcal{F}$ flat, and $\mathcal{K}$ admitting a flat resolution of length at most $m$.
+
+\begin{theorem}[{Optimal finite flat resolutions of arbitrary $\mathcal{O}_X$-modules}]\label{thm:flat}
+Let $X$ be a regular scheme.
+\begin{enumerate}
+\item Assume (without global Noetherianity or quasi-compactness) that $d \ge 0$ is an integer with $\dim \mathcal{O}_{X, x} \le d$ for every $x \in X$. Then every (not necessarily quasi-coherent) sheaf $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ admits a flat resolution of length at most $d$ in $\mathrm{Mod}(\mathcal{O}_X)$.
+\item In particular, if $X$ is regular Noetherian with $\dim X \le d$, then every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ admits a flat resolution of length at most $d$; and if $X$ is regular Noetherian of finite Krull dimension, then every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ admits a finite flat resolution in $\mathrm{Mod}(\mathcal{O}_X)$.
+\end{enumerate}
+\end{theorem}
+
+Both Theorem~\ref{thm:main-2d} and Theorem~\ref{thm:flat} admit exact converses, providing a global counterpart of the Auslander--Buchsbaum--Serre characterization in the full category $\mathrm{Mod}(\mathcal{O}_X)$.
+
+\begin{theorem}[{Homological characterization of regularity in $\mathrm{Mod}(\mathcal{O}_X)$}]\label{thm:tfae}
+Let $X$ be a Noetherian scheme of finite Krull dimension. The following five conditions are pairwise equivalent:
+\begin{enumerate}
+\item $X$ is a regular scheme (every stalk $\mathcal{O}_{X, x}$ is a regular local ring);
+\item every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ has finite injective dimension ($\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \ne +\infty$);
+\item there exists $n \in \mathbb{N}$ such that $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$ for every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$;
+\item every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ admits a finite flat resolution in $\mathrm{Mod}(\mathcal{O}_X)$;
+\item there exists $n \in \mathbb{N}$ such that every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ admits a flat resolution of length at most $n$ in $\mathrm{Mod}(\mathcal{O}_X)$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:regimes} summarizes the global homological invariants established across all geometric regimes.
+
+\begin{table}[ht]
+\centering
+\caption{Global injective dimension $D(X)$ and flat resolution length bounds on $\mathrm{Mod}(\mathcal{O}_X)$.}\label{tab:regimes}
+\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Geometric setting & $\dim X$ & $D(X)$ & Flat res.\ length & Reference \\
+\midrule
+Empty scheme $X = \emptyset$ & $-\infty$ & $-\infty$ & $\le 0$ & Thms.~\ref{thm:main-2d}(3), \ref{thm:flat}(2) \\
+Regular Noetherian, $\dim X = 0$ & $0$ & $= 0$ & $\le 0$ & Thms.~\ref{thm:sharp}(1), \ref{thm:flat}(2) \\
+Regular Noetherian, $\dim X = 1$ & $1$ & $= 1$ & $\le 1$ & Thms.~\ref{thm:sharp}(2), \ref{thm:flat}(2) \\
+$\mathrm{Spec}\,\mathbb{Z}$ ($\mathrm{Mod}(\mathcal{O}_X)$ vs.\ $\mathrm{Ab}$) & $1$ & $= 1$ (vs.\ $= 2$ in $\mathrm{Ab}$) & $\le 1$ & Thms.~\ref{thm:sharp}(5), \ref{thm:flat}(2) \\
+$\mathrm{Spec}\,R$, $R$ regular local & $2$ & $= 2$ & $\le 2$ & Thms.~\ref{thm:sharp}(4), \ref{thm:flat}(2) \\
+$\mathrm{Spec}\,R$, $R$ regular local & $d \ge 1$ & $\in [d, 2d - 1]$ & $\le d$ & Thms.~\ref{thm:sharp}(3), \ref{thm:flat}(2) \\
+Regular Noetherian, finite $\dim$ & $d \ge 0$ & $\in [d, 2d]$ & $\le d$ & Thms.~\ref{thm:main-2d}(2), \ref{thm:flat}(2) \\
+Singular Noetherian, finite $\dim$ & $d \ge 0$ & $= +\infty$ & unbounded & Thm.~\ref{thm:tfae} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to prior literature and open boundary regimes}\label{subsec:lit}
+
+The algebraic and cohomological foundations developed in Sections~\ref{sec:abs} and~\ref{sec:tohoku} are classical: Auslander's global dimension theorem \cite{Aus55}, the Auslander--Buchsbaum--Serre theorem and localization of regularity \cite{AB57,Ser56} (see also Matsumura \cite[Section~19]{Mat89}), Bass's characterization of finite injective dimension over Noetherian rings \cite{Bas62,Bas63}, Lambek's Pontryagin character-module criterion for flatness \cite{Lam64}, Godement's theory of flasque sheaves \cite{God58}, and Grothendieck's vanishing and local cohomology theorems \cite[Th\'eor\`eme~3.6.5]{Gro57} and \cite{Har67} (see also Hartshorne \cite[Theorem~III.2.7]{Har77}). Complete self-contained proofs of the exact forms needed in Sections~\ref{sec:sky}--\ref{sec:flat} are presented in Sections~\ref{sec:abs} and~\ref{sec:tohoku}. For the quasi-coherent comparison $\mathrm{gldim}\,\mathrm{Qcoh}(X) = d$, see Hartshorne \cite[Chapter~II, Section~7]{Har66}, Enochs and Estrada \cite{EE05}, Krause \cite{Kra05}, Christensen, Estrada, and Thompson \cite{CET21}, and Positselski and Schn\"urer \cite{PS21}; for derived-limit phenomena raising homological dimensions in infinite-product and sheaf categories, see Jensen \cite{Jen72}.
+
+Whereas Theorem~\ref{thm:sharp} determines $D(X)$ exactly for all regular Noetherian schemes of Krull dimension $d \in \{0, 1\}$ ($D(X) = d$) and for all spectra of two-dimensional regular local rings ($D(\mathrm{Spec}\,R) = 2$), determining the exact value of $D(X)$ inside $[d, 2d]$ for general regular Noetherian schemes of dimension $d \ge 2$ (such as $\mathbb{A}^2_k$, $\mathbb{P}^2_k$, or $\mathrm{Spec}\,\mathbb{Z}[x]$) and inside $[d, 2d - 1]$ for spectra of regular local rings of dimension $d \ge 3$ remains open; see Remark~\ref{rem:boundary} for iterative consequences of the punctured-spectrum reduction (Proposition~\ref{prop:punctured}).
+
+\subsection{Organization of the paper}\label{subsec:org}
+
+Section~\ref{sec:abs} proves the Auslander--Buchsbaum--Serre theorem in both projective and injective form, including the exact homological dimensions of the residue field, Serre's localization theorem, and global dimension bounds for arbitrary regular Noetherian rings. Section~\ref{sec:tohoku} constructs open extension by zero $j_{U, \shriek}$ and closed-support truncation $\mathcal{C}_Z$ on $\mathrm{Ab}(X)$, shows that filtered colimits preserve sheaves and local-cohomology vanishing on Noetherian spaces, and deduces Grothendieck's local and global cohomology vanishing, top-degree restriction surjectivity, and flasque resolution theorems. Section~\ref{sec:sky} develops the stalk--skyscraper adjunction, exact transfer of injective dimension along $i_{x, *}$, module extension by zero $j_{U, \shriek}$, flasqueness of injective $\mathcal{O}_X$-modules, local cohomology transfer, and finite-open-cover descent on $\mathrm{Mod}(\mathcal{O}_X)$. Section~\ref{sec:proof-2d} establishes the affine codimension devissage, the isomorphism $i_{\mathfrak{p}, *}(N) \cong \mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_A})$, and Theorem~\ref{thm:main-2d}. Section~\ref{sec:proof-sharp} proves all five parts of Theorem~\ref{thm:sharp}. Section~\ref{sec:flat} establishes Theorems~\ref{thm:flat} and~\ref{thm:tfae} through character-module duality and records the complete declaration summary in Table~\ref{tab:decls}.
+
+\section{The Auslander--Buchsbaum--Serre Global Dimension Theorem}\label{sec:abs}
+
+Throughout this section, all rings are commutative with identity. For a Noetherian local ring $(R, \mathfrak{m}, k)$ with residue field $k = R/\mathfrak{m}$, write $\mathrm{edim}(R) := \dim_k(\mathfrak{m}/\mathfrak{m}^2)$ for the embedding dimension, which by Nakayama's lemma coincides with the minimal cardinality $\mu(\mathfrak{m})$ of a generating set of $\mathfrak{m}$. Krull's height theorem yields $\dim R \le \mathrm{edim}(R)$, and $R$ is \emph{regular local} when $\mathrm{edim}(R) = \dim R$ (with $\dim R \in \mathbb{N}$ automatically finite since $\mu(\mathfrak{m}) < \infty$). A commutative ring $A$ is a \emph{regular ring} if $A$ is Noetherian and the localization $A_{\mathfrak{p}}$ is a regular local ring for every prime ideal $\mathfrak{p} \subset A$.
+
+\subsection{Regular systems of parameters and integrality}\label{subsec:abs-dom}
+
+\begin{lemma}[{Regular quotient step}]\label{lem:reg-quot}
+Let $(R, \mathfrak{m}, k)$ be a regular local ring with $\dim R \ge 1$. Then $\mathfrak{m} \ne \mathfrak{m}^2$, and for every $x \in \mathfrak{m} \setminus \mathfrak{m}^2$ the quotient $\overline{R} = R/(x)$ is a regular local ring with $\dim \overline{R} = \dim R - 1$.
+\end{lemma}
+
+\begin{proof}
+Set $d = \dim R = \mu(\mathfrak{m}) \ge 1$. If $\mathfrak{m} = \mathfrak{m}^2$, Nakayama's lemma gives $\mathfrak{m} = 0$, contradicting $d \ge 1$. Fix $x \in \mathfrak{m} \setminus \mathfrak{m}^2$ and put $\overline{R} = R/(x)$, a Noetherian local ring with maximal ideal $\overline{\mathfrak{m}} = \mathfrak{m}/(x)$. Since the class $\overline{x} \in \mathfrak{m}/\mathfrak{m}^2$ is nonzero, extending $\overline{x}$ to a $k$-basis $(\overline{x}, \overline{y}_2, \dots, \overline{y}_d)$ of $\mathfrak{m}/\mathfrak{m}^2$ and applying Nakayama's lemma gives $\mathfrak{m} = (x, y_2, \dots, y_d)$, whence $\overline{\mathfrak{m}} = (\overline{y}_2, \dots, \overline{y}_d)$ and $\mu(\overline{\mathfrak{m}}) \le d - 1$. Conversely, Krull's principal ideal theorem gives $\dim R \le \dim R/(x) + 1$ in every Noetherian local ring, so $d - 1 \le \dim \overline{R} \le \mu(\overline{\mathfrak{m}}) \le d - 1$. Thus $\dim \overline{R} = \mu(\overline{\mathfrak{m}}) = d - 1$, and $\overline{R}$ is regular local.
+\end{proof}
+
+\begin{theorem}[{Integrality of regular local rings; \leandecl{regular\allowbreak Local\string_\allowbreak is\allowbreak Domain}{495}}]\label{thm:reg-dom}
+Every regular local ring $(R, \mathfrak{m}, k)$ is an integral domain.
+\end{theorem}
+
+\begin{proof}
+Proceed by induction on $d = \dim R \in \mathbb{N}$. If $d = 0$, then $\mu(\mathfrak{m}) = 0$, so $\mathfrak{m} = 0$ and $R$ is a field, hence an integral domain. Assume $d \ge 1$ and that the result holds in dimension $d - 1$. The set $\mathcal{P} = \mathrm{Min}(R)$ of minimal prime ideals of $R$ is finite because $R$ is Noetherian. The maximal ideal satisfies $\mathfrak{m} \not\subseteq \mathfrak{m}^2 \cup \bigcup_{\mathfrak{p} \in \mathcal{P}} \mathfrak{p}$: otherwise, prime avoidance (allowing at most two non-prime ideals, here the single ideal $\mathfrak{m}^2$) yields either $\mathfrak{m} \subseteq \mathfrak{m}^2$ (contradicting Lemma~\ref{lem:reg-quot} since $d \ge 1$) or $\mathfrak{m} = \mathfrak{p}$ for some $\mathfrak{p} \in \mathcal{P}$ (forcing $\dim R = 0$, contradicting $d \ge 1$). Select $x \in \mathfrak{m}$ outside $\mathfrak{m}^2 \cup \bigcup_{\mathfrak{p} \in \mathcal{P}} \mathfrak{p}$. By Lemma~\ref{lem:reg-quot} and the induction hypothesis, $R/(x)$ is an integral domain, so $(x)$ is a prime ideal of $R$. Pick a minimal prime $\mathfrak{p} \in \mathcal{P}$ with $\mathfrak{p} \subseteq (x)$. Every $y \in \mathfrak{p}$ has the form $y = r x$ with $r \in R$; since $x \notin \mathfrak{p}$ and $\mathfrak{p}$ is prime, $r \in \mathfrak{p}$, so $\mathfrak{p} = x \mathfrak{p} \subseteq \mathfrak{m}\mathfrak{p}$. Nakayama's lemma forces $\mathfrak{p} = 0$, so $(0)$ is prime and $R$ is an integral domain.
+\end{proof}
+
+Iterating Lemma~\ref{lem:reg-quot} and Theorem~\ref{thm:reg-dom} shows that every regular local ring $(R, \mathfrak{m}, k)$ of dimension $d$ possesses a regular system of parameters $x_1, \dots, x_d \in \mathfrak{m}$ generating $\mathfrak{m}$ such that each quotient $R_i = R/(x_1, \dots, x_i)$ ($0 \le i \le d$) is a regular local domain of dimension $d - i$ (with $R_d = k$) and $x_{i + 1}$ is $R_i$-regular (nonzero in $R_i$).
+
+\subsection{Upper bounds on projective and injective dimension over regular local rings}\label{subsec:abs-upper}
+
+Passing between arbitrary (possibly infinitely generated) modules, finitely generated modules, cyclic modules, and the residue field $k$ combines the Baer--Auslander cyclic-module reduction \cite{Aus55}, residue-field detection of projective dimension via Nakayama's lemma, and change of rings along a regular element \cite{AB57,Mat89}.
+
+\begin{lemma}[{Auslander's cyclic-module reduction and projective--injective balance}]\label{lem:aus-cyclic}
+Let $R$ be a Noetherian ring and $d \ge 0$ an integer.
+\begin{enumerate}
+\item An $R$-module $N$ satisfies $\mathrm{id}_R(N) \le d$ if and only if $\mathrm{Ext}^{d + 1}_R(R/I, N) = 0$ for every ideal $I \subseteq R$.
+\item The following are equivalent: (a) $\mathrm{pd}_R(M) \le d$ for every $R$-module $M$; (b) $\mathrm{id}_R(N) \le d$ for every $R$-module $N$; (c) $\mathrm{pd}_R(M) \le d$ for every finitely generated $R$-module $M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), forming a length-$d$ partial injective resolution $0 \to N \to E^0 \to \dots \to E^{d - 1} \to C \to 0$ identifies $\mathrm{Ext}^{d + 1}_R(-, N) \cong \mathrm{Ext}^1_R(-, C)$ and reduces to $d = 0$, which is Baer's criterion: $C$ is injective if and only if every homomorphism $I \to C$ extends to $R \to C$, which by $0 \to I \to R \to R/I \to 0$ and projectivity of $R$ holds if and only if $\mathrm{Ext}^1_R(R/I, C) = 0$ for all ideals $I$. For (2), (a) $\Rightarrow$ (c) is immediate; (c) $\Rightarrow$ (b) follows from (1) because each cyclic module $R/I$ is finitely generated and $\mathrm{pd}_R(R/I) \le d$ gives $\mathrm{Ext}^{d + 1}_R(R/I, N) = 0$; and (b) $\Rightarrow$ (a) follows because $\mathrm{Ext}^q_R(M, N) = 0$ for all $N$ and all $q \ge d + 1$ yields $\mathrm{pd}_R(M) \le d$.
+\end{proof}
+
+\begin{lemma}[{Residue-field detection of projective dimension}]\label{lem:res-pd}
+Let $(R, \mathfrak{m}, k)$ be a Noetherian local ring, $M$ a finitely generated $R$-module, and $n \ge 0$ an integer. Then $\mathrm{pd}_R(M) \le n$ if and only if $\mathrm{Ext}^{n + 1}_R(M, k) = 0$.
+\end{lemma}
+
+\begin{proof}
+Necessity is immediate. For sufficiency, proceed by induction on $n$. If $n = 0$, choose a minimal generating set of cardinality $r = \dim_k(M/\mathfrak{m}M)$, yielding a surjection $f : R^r \to M$ whose kernel $K = \ker f$ lies in $\mathfrak{m}R^r$ and is finitely generated since $R$ is Noetherian. Because $f \otimes_R k : k^r \to M/\mathfrak{m}M$ is an isomorphism, every $R$-linear map $R^r \to k$ vanishes on $K \subseteq \mathfrak{m}R^r$, so $\mathrm{Hom}_R(R^r, k) \to \mathrm{Hom}_R(K, k)$ is zero. Exactness of $\mathrm{Hom}_R(R^r, k) \to \mathrm{Hom}_R(K, k) \to \mathrm{Ext}^1_R(M, k) = 0$ forces $\mathrm{Hom}_R(K, k) \cong \mathrm{Hom}_k(K/\mathfrak{m}K, k) = 0$, whence $K = \mathfrak{m}K$, so $K = 0$ by Nakayama's lemma and $M \cong R^r$ is free. If $n = m + 1$, a finite free presentation $0 \to K \to R^r \to M \to 0$ yields $\mathrm{Ext}^{m + 1}_R(K, k) \cong \mathrm{Ext}^{m + 2}_R(M, k) = 0$, so $\mathrm{pd}_R(K) \le m$ by the induction hypothesis and $\mathrm{pd}_R(M) \le m + 1$.
+\end{proof}
+
+\begin{lemma}[{Change of rings along a regular element in the maximal ideal}]\label{lem:change-rings}
+Let $(R, \mathfrak{m}, k)$ be a Noetherian local ring, let $x \in \mathfrak{m}$ be an $R$-regular element, put $\overline{R} = R/(x)$, and let $M$ be a finitely generated $R$-module on which $x$ is $M$-regular.
+\begin{enumerate}
+\item For every integer $n \ge 0$, if $\mathrm{pd}_{\overline{R}}(M/xM) \le n$, then $\mathrm{pd}_R(M) \le n$.
+\item Whenever $M \ne 0$, one has $\mathrm{pd}_R(M/xM) = \mathrm{pd}_R(M) + 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (2), apply $\mathrm{Ext}^*_R(-, k)$ to the short exact sequence $0 \to M \xrightarrow{x} M \to M/xM \to 0$. Because $x \in \mathfrak{m}$ annihilates $k$, multiplication by $x$ induces the zero map on $\mathrm{Ext}^q_R(M, k)$ for every $q \ge 0$, giving short exact sequences
+\[
+0 \longrightarrow \mathrm{Ext}^q_R(M, k) \longrightarrow \mathrm{Ext}^{q + 1}_R(M/xM, k) \longrightarrow \mathrm{Ext}^{q + 1}_R(M, k) \longrightarrow 0.
+\]
+Hence, for every integer $s \ge 0$, $\mathrm{Ext}^{s + 2}_R(M/xM, k) = 0$ holds if and only if $\mathrm{Ext}^{s + 1}_R(M, k) = 0$ and $\mathrm{Ext}^{s + 2}_R(M, k) = 0$, which by Lemma~\ref{lem:res-pd} holds if and only if $\mathrm{pd}_R(M) \le s$. By Lemma~\ref{lem:res-pd} applied to the finitely generated module $M/xM$, $\mathrm{pd}_R(M/xM) \le s + 1$ holds if and only if $\mathrm{pd}_R(M) \le s$. In addition, $\mathrm{pd}_R(M/xM) \ne 0$: if $M/xM$ were projective (hence free over $R$), since $M \ne 0$ and Nakayama's lemma force $M/xM \ne 0$, one would have $x \in \mathrm{Ann}_R(M/xM) = 0$, contradicting that $x$ is $R$-regular. Thus $\mathrm{pd}_R(M/xM) = \mathrm{pd}_R(M) + 1$.
+
+For (1), the exact sequence $0 \to R \xrightarrow{x} R \to \overline{R} \to 0$ gives $\mathrm{pd}_R(\overline{R}) \le 1$. An induction on $r \ge 0$ along a finite free $\overline{R}$-resolution therefore shows that every finitely generated $\overline{R}$-module $L$ with $\mathrm{pd}_{\overline{R}}(L) \le r$ satisfies $\mathrm{pd}_R(L) \le r + 1$ by restriction of scalars. Taking $L = M/xM$ and $r = n$ gives $\mathrm{pd}_R(M/xM) \le n + 1$, which implies $\mathrm{pd}_R(M) \le n$ by (2) when $M \ne 0$ and immediately when $M = 0$.
+\end{proof}
+
+\begin{theorem}[{Auslander--Buchsbaum--Serre upper bounds and residue-field dimensions}]\label{thm:abs-local}
+Let $(R, \mathfrak{m}, k)$ be a regular local ring.
+\begin{enumerate}
+\item If $\dim R \le d$ (see \leandecl{regular\allowbreak Local\string_\allowbreak injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak le}{828} and also \leandecl{regular\allowbreak Local\string_\allowbreak projec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak le}{836}) with $d \in \mathbb{N}$, then for every $R$-module $N$ and every $R$-module $M$ (not assumed finitely generated),
+\begin{equation}\label{eq:abs-upper}
+\mathrm{id}_R(N) \le d \qquad \text{and} \qquad \mathrm{pd}_R(M) \le d.
+\end{equation}
+\item If $\dim R = d \in \mathbb{N}$, then the residue field $k = R/\mathfrak{m}$ has projective dimension equal to $d$ (\leandecl{regu\allowbreak lar\allowbreak Local\string_\allowbreak resi\allowbreak due\allowbreak Field\string_\allowbreak pro\allowbreak jec\allowbreak tive\allowbreak Di\allowbreak men\allowbreak sion\string_\allowbreak eq}{910}) as well as injective dimension equal to $d$ (\leandecl{regu\allowbreak lar\allowbreak Local\string_\allowbreak resi\allowbreak due\allowbreak Field\string_\allowbreak in\allowbreak jec\allowbreak tive\allowbreak Di\allowbreak men\allowbreak sion\string_\allowbreak eq}{1156}):
+\begin{equation}\label{eq:abs-res}
+\mathrm{pd}_R(k) = d \qquad \text{and} \qquad \mathrm{id}_R(k) = d.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:aus-cyclic}(2), it suffices to establish $\mathrm{pd}_R(M) \le d$ for every finitely generated $R$-module $M$, by induction on $d$. Whenever $\dim R = 0$ (including the base case $d = 0$), $\mathfrak{m} = 0$, so $R$ is a field and every $R$-module is free, giving $\mathrm{pd}_R(M) \le 0 \le d$. Assume $d \ge 1$ and $1 \le \dim R \le d$, and pick $x \in \mathfrak{m} \setminus \mathfrak{m}^2$ by Lemma~\ref{lem:reg-quot}. By Theorem~\ref{thm:reg-dom}, $x \ne 0$ is $R$-regular, and by Lemma~\ref{lem:reg-quot} the quotient $\overline{R} = R/(x)$ is regular local with $\dim \overline{R} = \dim R - 1 \le d - 1$. Form a finite free presentation $0 \to K \to R^r \to M \to 0$, in which $K$ is finitely generated since $R$ is Noetherian. Because $K \subseteq R^r$ and $R$ is an integral domain, $x$ is $K$-regular. The induction hypothesis applied to the finitely generated $\overline{R}$-module $K/xK$ gives $\mathrm{pd}_{\overline{R}}(K/xK) \le d - 1$; Lemma~\ref{lem:change-rings}(1) lowers this to $\mathrm{pd}_R(K) \le d - 1$, and dimension shifting along $0 \to K \to R^r \to M \to 0$ yields $\mathrm{pd}_R(M) \le d$.
+
+(2) Choose a regular system of parameters $x_1, \dots, x_d \in \mathfrak{m}$ of $R$. An induction on $0 \le i \le d$ yields $\mathrm{pd}_R(R/(x_1, \dots, x_i)) = i$: for $i = 0$, $R/(0) = R$ is nonzero and free, so $\mathrm{pd}_R(R) = 0$; given the claim for $i < d$, the quotient $M_i = R/(x_1, \dots, x_i)$ is a regular local domain (Lemma~\ref{lem:reg-quot} and Theorem~\ref{thm:reg-dom}), hence nonzero, and $x_{i + 1}$ is nonzero in $M_i$ and thus $M_i$-regular with $M_i / x_{i + 1} M_i \cong R/(x_1, \dots, x_{i + 1})$, so Lemma~\ref{lem:change-rings}(2) gives $\mathrm{pd}_R(R/(x_1, \dots, x_{i + 1})) = \mathrm{pd}_R(M_i) + 1 = i + 1$. Setting $i = d$ gives $\mathrm{pd}_R(k) = d$.
+
+For $\mathrm{id}_R(k) = d$, part~(1) gives $\mathrm{id}_R(k) \le d$. If $d = 0$, then $k \ne 0$ implies $\mathrm{id}_R(k) \ge 0$, so $\mathrm{id}_R(k) = 0$. If $d \ge 1$, then $\mathrm{pd}_R(k) = d$ and Lemma~\ref{lem:res-pd} force $\mathrm{Ext}^d_R(k, k) \ne 0$ (otherwise $\mathrm{pd}_R(k) \le d - 1$), yielding $\mathrm{id}_R(k) \ge d$ and therefore $\mathrm{id}_R(k) = d$.
+\end{proof}
+
+\subsection{Serre's homological criterion, localization of regularity, and global regular rings}\label{subsec:abs-serre}
+
+\begin{theorem}[{Serre--Bass homological characterization of regular local rings; \leandecl{is\allowbreak Regular\allowbreak Local\allowbreak Ring\string_\allowbreak iff\string_\allowbreak residue\allowbreak Field\string_\allowbreak homological}{1556}}]\label{thm:serre-crit}
+Let $(R, \mathfrak{m}, k)$ be a Noetherian local ring. The following three conditions are equivalent: (a) $R$ is regular local; (b) $\mathrm{pd}_R(k) \ne +\infty$; (c) $\mathrm{id}_R(k) \ne +\infty$.
+\end{theorem}
+
+\begin{proof}
+If $R$ is regular local, then $\dim R = d \in \mathbb{N}$ and Theorem~\ref{thm:abs-local}(2) yields $\mathrm{pd}_R(k) = \mathrm{id}_R(k) = d \ne +\infty$.
+
+If $\mathrm{id}_R(k) \ne +\infty$, say $\mathrm{id}_R(k) \le n$ with $n \in \mathbb{N}$, then $\mathrm{Ext}^{n + 1}_R(k, k) = 0$, so Lemma~\ref{lem:res-pd} applied to $M = k$ gives $\mathrm{pd}_R(k) \le n$, hence $\mathrm{pd}_R(k) \ne +\infty$.
+
+Conversely, suppose $\mathrm{pd}_R(k) \le n$ with $n \in \mathbb{N}$; regularity of $R$ is proved by induction on $n$. Consider first the case $\mathfrak{m} \in \mathrm{Ass}_R(R)$, so there exists $a \in R \setminus \{0\}$ with $\mathrm{Ann}_R(a) = \mathfrak{m}$. If a nonzero finitely generated $R$-module $M$ had projective dimension $s \ge 1$, then a minimal finite free resolution $0 \to F_s \xrightarrow{d_s} F_{s - 1} \to \dots \to F_0 \to M \to 0$ (built iteratively from minimal generating sets via Lemma~\ref{lem:res-pd}) would satisfy $F_s \cong R^r$ with $r \ge 1$ and $\mathrm{im}(d_s) \subseteq \mathfrak{m} F_{s - 1}$; for the first basis vector $e_1 \in F_s$, every coordinate of $d_s(e_1)$ lies in $\mathfrak{m} = \mathrm{Ann}_R(a)$, so $d_s(a e_1) = a\,d_s(e_1) = 0$ whereas $a e_1 \ne 0$ in $R^r$, contradicting injectivity of $d_s$. Taking $M = k$ forces $\mathrm{pd}_R(k) = 0$, so $k$ is projective and hence free over $R$, yielding $\mathfrak{m} = \mathrm{Ann}_R(k) = 0$; thus $R$ is a field and is regular local.
+
+Assume therefore that $\mathfrak{m} \ne 0$ and $\mathfrak{m} \notin \mathrm{Ass}_R(R)$. Necessarily $n = m + 1$ with $m \ge 0$, since $n = 0$ would make $k$ free and force $\mathfrak{m} = 0$. Because $R$ is Noetherian, $\mathrm{Ass}_R(R)$ is finite and its union is the set of zero-divisors of $R$. Prime avoidance on $\{\mathfrak{m}^2\} \cup \mathrm{Ass}_R(R)$ gives $\mathfrak{m} \not\subseteq \mathfrak{m}^2 \cup \bigcup_{\mathfrak{p} \in \mathrm{Ass}_R(R)} \mathfrak{p}$, since $\mathfrak{m} \ne \mathfrak{m}^2$ by Nakayama's lemma and $\mathfrak{m} \ne \mathfrak{p}$ for every $\mathfrak{p} \in \mathrm{Ass}_R(R)$. Choose $x \in \mathfrak{m}$ outside $\mathfrak{m}^2 \cup \bigcup_{\mathfrak{p} \in \mathrm{Ass}_R(R)} \mathfrak{p}$; then $x \in \mathfrak{m} \setminus \mathfrak{m}^2$ is $R$-regular. Set $\overline{R} = R/(x)$, a Noetherian local ring with maximal ideal $\overline{\mathfrak{m}} = \mathfrak{m}/(x)$ and residue field $k$.
+
+The short exact sequence $0 \to \mathfrak{m} \to R \to k \to 0$ and $\mathrm{pd}_R(k) \le m + 1$ give $\mathrm{pd}_R(\mathfrak{m}) \le m$. Since $x$ is $\mathfrak{m}$-regular, tensoring a finite free $R$-resolution of $\mathfrak{m}$ of length at most $m$ with $\overline{R}$ preserves exactness (as $\mathrm{Tor}^R_{> 0}(\mathfrak{m}, \overline{R}) = 0$, computed from $0 \to R \xrightarrow{x} R \to \overline{R} \to 0$), so $\mathrm{pd}_{\overline{R}}(\mathfrak{m}/x\mathfrak{m}) \le m$. Following Serre \cite{Ser56} (see also \cite[Section~19]{Mat89}), $k$ is an $\overline{R}$-module direct summand of $\mathfrak{m}/x\mathfrak{m}$: define $\sigma : k \to \mathfrak{m}/x\mathfrak{m}$ by $\overline{1} \mapsto [x]$ (well defined since $\mathfrak{m} x = x \mathfrak{m}$); because the class $v$ of $x$ in the $k$-vector space $V = \mathfrak{m}/\mathfrak{m}^2$ is nonzero, there exists a $k$-linear functional $\varphi : V \to k$ with $\varphi(v) = 1$, and since $x\mathfrak{m} \subseteq \mathfrak{m}^2$ the composite $\mathfrak{m} \to V \xrightarrow{\varphi} k$ descends to an $\overline{R}$-linear retraction $\rho : \mathfrak{m}/x\mathfrak{m} \to k$ with $\rho \circ \sigma = \mathrm{id}_k$. Projective dimension does not increase on direct summands, so $\mathrm{pd}_{\overline{R}}(k) \le \mathrm{pd}_{\overline{R}}(\mathfrak{m}/x\mathfrak{m}) \le m$. By the induction hypothesis, $\overline{R}$ is regular local of dimension $e = \mu(\overline{\mathfrak{m}})$. Lifting $e$ generators of $\overline{\mathfrak{m}}$ and adjoining $x$ gives $\mu(\mathfrak{m}) \le e + 1$; conversely, every strict prime chain $\overline{\mathfrak{p}}_0 \subsetneq \dots \subsetneq \overline{\mathfrak{p}}_e$ in $\overline{R}$ lifts to $\mathfrak{p}_0 \subsetneq \dots \subsetneq \mathfrak{p}_e$ containing $x$, and $\mathfrak{p}_0$ properly contains a minimal prime because every minimal prime consists of zero-divisors whereas $x \in \mathfrak{p}_0$ is $R$-regular, giving $\dim R \ge e + 1$. Thus $\mu(\mathfrak{m}) \le e + 1 \le \dim R \le \mu(\mathfrak{m})$, so $R$ is regular local.
+\end{proof}
+
+\begin{corollary}[Serre's localization theorem]\label{cor:serre-loc}
+Every regular local ring $(R, \mathfrak{m}, k)$ is a regular ring (\leandecl{regu\allowbreak lar\allowbreak Local\string_\allowbreak is\allowbreak Regu\allowbreak lar\allowbreak Ring}{1583}): for every prime ideal $\mathfrak{p} \subset R$, the localization $R_{\mathfrak{p}}$ is a regular local ring.
+\end{corollary}
+
+\begin{proof}
+Set $d = \dim R \in \mathbb{N}$. By Theorem~\ref{thm:abs-local}(1), $\mathrm{pd}_R(R/\mathfrak{p}) \le d$. Because localization at $\mathfrak{p}$ is exact and preserves free (hence projective) modules, localizing at $\mathfrak{p}$ identifies $(R/\mathfrak{p})_{\mathfrak{p}}$ with the residue field $\kappa(\mathfrak{p}) = R_{\mathfrak{p}}/\mathfrak{p}R_{\mathfrak{p}}$ and yields $\mathrm{pd}_{R_{\mathfrak{p}}}(\kappa(\mathfrak{p})) \le d < +\infty$. Since $R_{\mathfrak{p}}$ is Noetherian local, Theorem~\ref{thm:serre-crit} implies that $R_{\mathfrak{p}}$ is regular local.
+\end{proof}
+
+\begin{corollary}[Global dimension of regular Noetherian rings]\label{cor:abs-global}
+Let $A$ be a regular ring of Krull dimension $\dim A \le d$ with $d \in \mathbb{N}$. Then for every $A$-module $N$ (\leandecl{regu\allowbreak lar\allowbreak Ring\string_\allowbreak injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak le}{1640}) and every $A$-module $M$ (\leandecl{regu\allowbreak lar\allowbreak Ring\string_\allowbreak projec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak le}{1659}), neither assumed finitely generated,
+\begin{equation}\label{eq:abs-global}
+\mathrm{id}_A(N) \le d \qquad \text{and} \qquad \mathrm{pd}_A(M) \le d.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By the local-to-global principle for injective dimension over a Noetherian ring \cite{Bas62} (detected through $\mathrm{Ext}^{d + 1}_A(A/I, N) = 0$, which localizes because $A/I$ is finitely presented over Noetherian $A$), $\mathrm{id}_A(N) = \sup_{\mathfrak{p} \in \mathrm{Spec}\,A} \mathrm{id}_{A_{\mathfrak{p}}}(N_{\mathfrak{p}})$. For each prime $\mathfrak{p} \subset A$, the localization $A_{\mathfrak{p}}$ is regular local with $\dim A_{\mathfrak{p}} = \mathrm{ht}(\mathfrak{p}) \le \dim A \le d$, so Theorem~\ref{thm:abs-local}(1) gives $\mathrm{id}_{A_{\mathfrak{p}}}(N_{\mathfrak{p}}) \le d$, whence $\mathrm{id}_A(N) \le d$. Lemma~\ref{lem:aus-cyclic}(2) then yields $\mathrm{pd}_A(M) \le d$ for every $A$-module $M$.
+\end{proof}
+
+\section{Open Extension by Zero and Grothendieck's Vanishing Theorem}\label{sec:tohoku}
+
+Let $X$ be a topological space and let $\mathrm{Ab}(X)$ denote the Grothendieck abelian category of sheaves of abelian groups on $X$, with open-set category $\mathrm{Opens}(X)$. This section establishes Grothendieck's theorem \cite[Th\'eor\`eme~3.6.5]{Gro57}: on any Noetherian topological space $X$ with $\dim X \le d$, both local cohomology with support in any closed subset $Z = X \setminus U$ and global sheaf cohomology $H^q(X, \mathcal{F})$ vanish for all $q \ge d + 1$, restriction $H^d(X, \mathcal{F}) \to H^d(U, \mathcal{F}|_U)$ is surjective for every open $U \subseteq X$, and every $\mathcal{F} \in \mathrm{Ab}(X)$ admits a flasque resolution of length at most $d$.
+
+\subsection{Extension by zero, closed-support truncation, and flasque acyclicity}\label{subsec:ab-jshriek}
+
+For an open subset $U \subseteq X$, write $j_U : U \hookrightarrow X$ for the open inclusion and $(-)|_U : \mathrm{Ab}(X) \to \mathrm{Ab}(U)$ for sheaf restriction, $(\mathcal{G}|_U)(W) = \mathcal{G}(j_U(W))$. Define the extension-by-zero presheaf functor $j^{\mathrm{pre}}_{U, \shriek} : \mathrm{Ab}(U) \to \mathrm{PSh}(X, \mathrm{Ab})$ by
+\[
+\bigl(j^{\mathrm{pre}}_{U, \shriek}\mathcal{F}\bigr)(V) :=
+\begin{cases}
+\mathcal{F}(V) & \text{if } V \subseteq U,\\
+0 & \text{if } V \not\subseteq U,
+\end{cases}
+\]
+with restriction along $W \subseteq V$ equal to $\mathcal{F}(V) \to \mathcal{F}(W)$ when $V \subseteq U$ and $0$ otherwise, and define $j_{U, \shriek} : \mathrm{Ab}(U) \to \mathrm{Ab}(X)$ as the sheafification of $j^{\mathrm{pre}}_{U, \shriek}$.
+
+\begin{lemma}[{Properties of $j_{U, \shriek}$ and closed-support truncation $\mathcal{C}_Z$}]\label{lem:ab-jshriek}
+Let $U \subseteq X$ be an open subset and put $Z = X \setminus U$.
+\begin{enumerate}
+\item The functor $j_{U, \shriek}$ is left adjoint to $(-)|_U$, is exact (preserving all finite limits and all colimits), and for every $\mathcal{F} \in \mathrm{Ab}(U)$ and $x \in X$ has stalks $(j_{U, \shriek}\mathcal{F})_x \cong \mathcal{F}_x$ for $x \in U$ and $(j_{U, \shriek}\mathcal{F})_x = 0$ for $x \notin U$.
+\item For every $\mathcal{G} \in \mathrm{Ab}(X)$, the adjunction counit $\varepsilon_{U, \mathcal{G}} : j_{U, \shriek}(\mathcal{G}|_U) \to \mathcal{G}$ is a monomorphism. Putting $\mathcal{C}_Z(\mathcal{G}) := \mathrm{coker}(\varepsilon_{U, \mathcal{G}})$, the functor $\mathcal{C}_Z : \mathrm{Ab}(X) \to \mathrm{Ab}(X)$ is exact, preserves arbitrary coproducts, fits into the functorial short exact sequence
+\begin{equation}\label{eq:ab-excision}
+0 \longrightarrow j_{U, \shriek}(\mathcal{G}|_U) \xrightarrow{\;\varepsilon_{U, \mathcal{G}}\;} \mathcal{G} \longrightarrow \mathcal{C}_Z(\mathcal{G}) \longrightarrow 0,
+\end{equation}
+and satisfies $\mathcal{C}_Z(\mathcal{G})_x = 0$ for $x \in U$ and $\mathcal{C}_Z(\mathcal{G})_x \cong \mathcal{G}_x$ for $x \in Z$.
+\item Let $\mathbb{Z}_X \in \mathrm{Ab}(X)$ denote the constant sheaf with stalk $\mathbb{Z}$, and put $\mathbb{Z}_U := j_{U, \shriek}(\mathbb{Z}_{|U|}) \cong j_{U, \shriek}((\mathbb{Z}_X)|_U)$. For every $\mathcal{G} \in \mathrm{Ab}(X)$, there are canonical functorial group isomorphisms
+\[
+\mathrm{Hom}_{\mathrm{Ab}(X)}(\mathbb{Z}_U, \mathcal{G}) \cong \mathcal{G}(U), \qquad
+\mathrm{Hom}_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{G}) \cong \Gamma_Z(X, \mathcal{G}) := \ker\bigl(\mathcal{G}(X) \to \mathcal{G}(U)\bigr).
+\]
+\item A sheaf $\mathcal{G} \in \mathrm{Ab}(X)$ is flasque (every restriction map $\mathcal{G}(V) \to \mathcal{G}(W)$ is surjective) if and only if $\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{G}) = 0$ for every closed subset $Z = X \setminus U$; in addition, every flasque sheaf $\mathcal{G}$ satisfies $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{G}) = 0$ and $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{G}) = 0$ for all $q \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), a presheaf morphism $j^{\mathrm{pre}}_{U, \shriek}\mathcal{F} \to \mathcal{G}$ consists of compatible homomorphisms $\mathcal{F}(V) \to \mathcal{G}(V)$ for $V \subseteq U$ (and $0$ when $V \not\subseteq U$), yielding $\mathrm{Hom}_{\mathrm{PSh}}(j^{\mathrm{pre}}_{U, \shriek}\mathcal{F}, \mathcal{G}) \cong \mathrm{Hom}_{\mathrm{Ab}(U)}(\mathcal{F}, \mathcal{G}|_U)$; composition with the sheafification adjunction gives $j_{U, \shriek} \dashv (-)|_U$. Sheafification preserves stalks, so $(j_{U, \shriek}\mathcal{F})_x \cong (j^{\mathrm{pre}}_{U, \shriek}\mathcal{F})_x$, which equals $\mathcal{F}_x$ for $x \in U$ (since open neighborhoods $V \subseteq U$ of $x$ are cofinal) and $0$ for $x \notin U$ (since no neighborhood of $x$ lies in $U$). Exactness follows stalkwise. Part~(2) follows from (1) on stalks (at $x \in U$, $\varepsilon_{U, \mathcal{G}}$ induces $\mathrm{id}_{\mathcal{G}_x}$; at $x \in Z$, it induces $0 \to \mathcal{G}_x$), and $\mathcal{C}_Z$ preserves coproducts since $j_{U, \shriek}$, $(-)|_U$, and cokernels all do. In (3), adjunction gives $\mathrm{Hom}_{\mathrm{Ab}(X)}(\mathbb{Z}_U, \mathcal{G}) \cong \mathrm{Hom}_{\mathrm{Ab}(U)}(\mathbb{Z}_{|U|}, \mathcal{G}|_U) \cong \mathcal{G}(U)$, and applying $\mathrm{Hom}_{\mathrm{Ab}(X)}(-, \mathcal{G})$ to $0 \to \mathbb{Z}_U \to \mathbb{Z}_X \to \mathcal{C}_Z(\mathbb{Z}_X) \to 0$ yields $\Gamma_Z(X, \mathcal{G})$.
+
+For (4), every injective $\mathcal{I} \in \mathrm{Ab}(X)$ is flasque because $\mathbb{Z}_W \hookrightarrow \mathbb{Z}_V$ is a monomorphism for $W \subseteq V$. If $\mathcal{G}$ is flasque, embed $0 \to \mathcal{G} \to \mathcal{I} \to \mathcal{Q} \to 0$ with $\mathcal{I}$ injective (hence flasque); then $\mathcal{Q}$ is flasque and $0 \to \Gamma_Z(X, \mathcal{G}) \to \Gamma_Z(X, \mathcal{I}) \to \Gamma_Z(X, \mathcal{Q}) \to 0$ is exact, because any $q_0 \in \mathcal{Q}(X)$ vanishing on $U$ lifts to $i_0 \in \mathcal{I}(X)$ with $i_0|_U \in \mathcal{G}(U)$, and subtracting a global lift $g_0 \in \mathcal{G}(X)$ of $i_0|_U$ produces a lift in $\Gamma_Z(X, \mathcal{I})$. Hence $\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{G}) = 0$, and dimension shifting along $0 \to \mathcal{G} \to \mathcal{I} \to \mathcal{Q} \to 0$ gives $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{G}) = 0$ for all $q \ge 1$ (with $U = \emptyset$, $Z = X$ giving $\mathcal{C}_X(\mathbb{Z}_X) \cong \mathbb{Z}_X$). Conversely, if $\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathcal{C}_{X \setminus U}(\mathbb{Z}_X), \mathcal{G}) = 0$ for all open $U \subseteq X$, applying $\mathrm{Hom}_{\mathrm{Ab}(X)}(-, \mathcal{G})$ to $0 \to \mathbb{Z}_U \to \mathbb{Z}_X \to \mathcal{C}_{X \setminus U}(\mathbb{Z}_X) \to 0$ shows that $\mathcal{G}(X) \to \mathcal{G}(U)$ is surjective for every open $U$, so any $s \in \mathcal{G}(W)$ lifts to $\tilde{s} \in \mathcal{G}(X)$ and then restricts to $\tilde{s}|_V \in \mathcal{G}(V)$ for every open $V \supseteq W$.
+\end{proof}
+
+\subsection{Filtered colimits on Noetherian spaces and Grothendieck vanishing}\label{subsec:tohoku-main}
+
+A topological space $X$ is \emph{Noetherian} if its open subsets satisfy the ascending chain condition, equivalently if every open subset $V \subseteq X$ is quasi-compact.
+
+\begin{lemma}[{Filtered colimits of sheaves and local cohomology on Noetherian spaces}]\label{lem:filt-colim}
+Let $X$ be a Noetherian topological space, $J$ a small filtered category, and $F : J \to \mathrm{Ab}(X)$ a diagram.
+\begin{enumerate}
+\item The sectionwise filtered colimit presheaf $V \mapsto \varinjlim_{j \in J} F(j)(V)$ is already a sheaf on $X$, so computes the colimit $\varinjlim_{j \in J} F(j)$ in the category $\mathrm{Ab}(X)$, and satisfies $\Gamma_Z(X, \varinjlim_j F(j)) \cong \varinjlim_j \Gamma_Z(X, F(j))$ for every closed subset $Z = X \setminus U$.
+\item The sectionwise filtered colimit of flasque sheaves is flasque, and for every $q \ge 0$ and every closed subset $Z = X \setminus U$, if $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), F(j)) = 0$ for every $j \in J$, then $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \varinjlim_{j \in J} F(j)) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), let $V = \bigcup_{\alpha \in A} W_\alpha$ be an open cover. By Noetherianity of $X$, $V$ is quasi-compact, so $V = \bigcup_{\alpha \in A_0} W_\alpha$ for a finite subset $A_0 \subseteq A$, and each pairwise intersection $W_\alpha \cap W_\beta$ ($(\alpha, \beta) \in A_0^2$) is also quasi-compact. Given compatible sections $[s_\alpha] \in \varinjlim_j F(j)(W_\alpha)$, filteredness of $J$ across the finite index sets $A_0$ and $A_0^2$ yields an index $j_0 \in J$ and representatives $t_\alpha \in F(j_0)(W_\alpha)$ ($\alpha \in A_0$) agreeing on $W_\alpha \cap W_\beta$; gluing in $F(j_0)$ yields $t \in F(j_0)(V)$ whose class $[t]$ restricts to $[s_\alpha]$ for every $\alpha \in A_0$, and therefore for every $\alpha \in A$ by checking on the finite cover $\{W_\alpha \cap W_\beta\}_{\beta \in A_0}$ of $W_\alpha$. Uniqueness holds on the finite subcover $A_0$. Since $\Gamma_Z(X, -)$ is a finite limit of evaluations at $X$ and $U$ and filtered colimits in $\mathrm{Ab}$ are exact, $\Gamma_Z(X, -)$ commutes with $\varinjlim_j$.
+
+For (2), surjectivity of restrictions passes directly to sectionwise filtered colimits by (1). Embedding $F$ functorially into a diagram of injective (hence flasque) objects of $\mathrm{Ab}(X)$ and iterating produces a functorial flasque resolution of $F$; passing to the exact filtered colimit gives a flasque (hence $\mathcal{C}_Z(\mathbb{Z}_X)$-acyclic, by Lemma~\ref{lem:ab-jshriek}(4)) resolution of $\varinjlim_j F(j)$ whose $\Gamma_Z(X, -)$-complex is the filtered colimit of those for $F(j)$, so its $q$-th cohomology is $\varinjlim_j \mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), F(j)) = 0$.
+\end{proof}
+
+\begin{lemma}[{Constant-sheaf flasqueness on irreducible spaces and closed-support devissage}]\label{lem:irred-dev}
+Let $X$ be a Noetherian topological space.
+\begin{enumerate}
+\item If $X$ is irreducible, the constant sheaf $\mathbb{Z}_X$ is flasque, and therefore $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathbb{Z}_X) = 0$ for all $q \ge 1$ and all closed subsets $Z \subseteq X$.
+\item For every closed embedding $i : Y \hookrightarrow X$, the direct image $i_* : \mathrm{Ab}(Y) \to \mathrm{Ab}(X)$ is exact, and every $\mathcal{F} \in \mathrm{Ab}(X)$ with $\mathcal{F}_x = 0$ for all $x \notin Y$ satisfies $\mathcal{F} \cong i_*(\mathcal{G})$ for some $\mathcal{G} \in \mathrm{Ab}(Y)$, with $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), i_*\mathcal{G}) \cong \mathrm{Ext}^q_{\mathrm{Ab}(Y)}(\mathcal{C}_{Z \cap Y}(\mathbb{Z}_Y), \mathcal{G})$ for all $q \ge 0$ and closed $Z \subseteq X$.
+\item If $X$ is irreducible and $Y \subsetneq X$ is a proper closed subset, then $\dim Y < \dim X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every nonempty open subset $V \subseteq X$ is irreducible (any two nonempty opens intersect) and hence connected, so $\mathbb{Z}_X(V) = \mathbb{Z}$ for $V \ne \emptyset$ and $\mathbb{Z}_X(\emptyset) = 0$; every restriction map is $\mathrm{id}_{\mathbb{Z}}$ or $\mathbb{Z} \to 0$, hence surjective, and Lemma~\ref{lem:ab-jshriek}(4) applies. (2) For $x \in Y$ one has $(i_*\mathcal{G})_x \cong \mathcal{G}_x$, whereas for $x \notin Y$ the open neighborhood $X \setminus Y$ gives $(i_*\mathcal{G})_x = 0$; thus $i_*$ is exact and preserves flasque sheaves, and $\Gamma_Z(X, i_*\mathcal{G}) \cong \Gamma_{Z \cap Y}(Y, \mathcal{G})$, giving the $\mathrm{Ext}$ isomorphism via flasque resolutions; when $\mathcal{F}|_{X \setminus Y} = 0$, the inverse image $\mathcal{G} = i^{-1}\mathcal{F}$ satisfies $\mathcal{F} \cong i_*\mathcal{G}$ on stalks. (3) Appending $X$ above any strict chain $Y_0 \subsetneq \dots \subsetneq Y_r$ of irreducible closed subsets of $Y$ produces a strict chain of length $r + 1$ in $X$.
+\end{proof}
+
+\begin{theorem}[{Grothendieck's vanishing and flasque resolution theorem \cite[Th\'eor\`eme~3.6.5]{Gro57}}]\label{thm:grothendieck}
+Let $X$ be a Noetherian topological space and $d \ge 0$ an integer with $\dim X \le d$. For every sheaf $\mathcal{F} \in \mathrm{Ab}(X)$:
+\begin{enumerate}
+\item \emph{(Local vanishing.)} For every closed subset $Z = X \setminus U \subseteq X$ and every $q \ge d + 1$, one has $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{F}) = 0$.
+\item \emph{(Global vanishing and top-degree restriction surjectivity; \leandecl{grothen\allowbreak dieck\string_\allowbreak sheaf\allowbreak Cohomol\allowbreak ogy\string_\allowbreak vanish\allowbreak ing}{4206}.)} For every $q \ge d + 1$, $H^q(X, \mathcal{F}) = 0$, and for every open subset $U \subseteq X$ there is a surjective restriction homomorphism $H^d(X, \mathcal{F}) \twoheadrightarrow H^d(U, \mathcal{F}|_U)$.
+\item \emph{(Finite flasque resolutions; \leandecl{Has\allowbreak Flasque\allowbreak Reso\allowbreak lution\allowbreak LE}{4242}, \leandecl{grothen\allowbreak dieck\string_\allowbreak flasque\string_\allowbreak resolution}{4275}.)} The sheaf $\mathcal{F}$ admits a flasque resolution of length at most $d$ in $\mathrm{Ab}(X)$ (defined recursively by requiring $\mathcal{F}$ to be flasque for $d = 0$, and requiring a short exact sequence $0 \to \mathcal{F}' \to \mathcal{E} \to \mathcal{Q} \to 0$ with $\mathcal{F}' \cong \mathcal{F}$, $\mathcal{E}$ flasque, and $\mathcal{Q}$ admitting a flasque resolution of length at most $d - 1$ for $d \ge 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Proceed by induction on $d$. Fix $\mathcal{F} \in \mathrm{Ab}(X)$, $U \in \mathrm{Opens}(X)$, $Z = X \setminus U$, and $q \ge d + 1$.
+
+\emph{Step 1 (Reduction to subsheaves of $\mathbb{Z}_W$).} Every $\mathcal{F} \in \mathrm{Ab}(X)$ is the filtered colimit of its subsheaves generated by finitely many local sections $\{(W_k, s_k)\}_{k = 1}^m$, so Lemma~\ref{lem:filt-colim}(2) reduces the claim to finitely generated sheaves. Induction on $m$ using short exact sequences reduces further to quotients $\mathcal{Q}$ of a single $\mathbb{Z}_W$, and the exact sequence $0 \to \mathcal{K} \to \mathbb{Z}_W \to \mathcal{Q} \to 0$ reduces vanishing for all $q \ge d + 1$ to subsheaves $\mathcal{S} \subseteq \mathbb{Z}_W$ ($W \in \mathrm{Opens}(X)$).
+
+\emph{Step 2 (Irreducible case for $\mathcal{S} \subseteq \mathbb{Z}_W$).} Assume $X$ is irreducible and let $\mathcal{S} \subseteq \mathbb{Z}_W \subseteq \mathbb{Z}_X$. Each stalk $\mathcal{S}_x$ is a subgroup of $(\mathbb{Z}_X)_x \cong \mathbb{Z}$, hence equals $m_x \mathbb{Z}$ for a unique $m_x \ge 0$. If $\mathcal{S} = 0$, the claim is immediate. Otherwise set $m = \min\{m_x : x \in X,\, m_x > 0\} \ge 1$, attained at some $x_0 \in X$. Pick an open neighborhood $V \subseteq W$ of $x_0$ and $s \in \mathcal{S}(V)$ with germ $m$ at $x_0$; irreducibility of $V$ identifies $s$ with the constant $m$ on $V$, giving $m \mathbb{Z}_V \subseteq \mathcal{S}$ with equal stalks on $V$. Consider the short exact sequences
+\[
+0 \longrightarrow m \mathbb{Z}_V \longrightarrow \mathcal{S} \longrightarrow \mathcal{S}/(m \mathbb{Z}_V) \longrightarrow 0, \qquad
+0 \longrightarrow \mathbb{Z}_V \longrightarrow \mathbb{Z}_X \longrightarrow \mathcal{C}_{X \setminus V}(\mathbb{Z}_X) \longrightarrow 0.
+\]
+Both $\mathcal{S}/(m \mathbb{Z}_V)$ and $\mathcal{C}_{X \setminus V}(\mathbb{Z}_X)$ vanish on the nonempty open set $V$, so their stalks vanish outside the proper closed subset $Y = X \setminus V \subsetneq X$. If $d = 0$, Lemma~\ref{lem:irred-dev}(3) forces $\dim Y < 0$, so $Y = \emptyset$, $V = X$, and $\mathcal{S} \cong \mathbb{Z}_X$, which is acyclic in all degrees $q \ge 1$ by Lemma~\ref{lem:irred-dev}(1). If $d \ge 1$, Lemma~\ref{lem:irred-dev}(3) yields $\dim Y \le d - 1$; the induction hypothesis and Lemma~\ref{lem:irred-dev}(2) give $\mathrm{Ext}^r_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{C}_{X \setminus V}(\mathbb{Z}_X)) = 0$ and $\mathrm{Ext}^r_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{S}/(m \mathbb{Z}_V)) = 0$ for all $r \ge d$. Since $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathbb{Z}_X) = 0$ for all $q \ge 1$ by Lemma~\ref{lem:irred-dev}(1), the second sequence yields $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathbb{Z}_V) = 0$ (as $q - 1 \ge d$), and $m \mathbb{Z}_V \cong \mathbb{Z}_V$ together with the first sequence yields $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{S}) = 0$.
+
+\emph{Step 3 (General Noetherian $X$).} Decompose $X = Y_1 \cup \dots \cup Y_r$ into finitely many irreducible closed subsets, each satisfying $\dim Y_k \le \dim X \le d$, and induct on $r$. For $r = 0$, $X = \emptyset$ and $\mathcal{F} = 0$. For $r \ge 1$, put $Y' = Y_2 \cup \dots \cup Y_r$ and $W' = X \setminus Y' \subseteq Y_1$. In $0 \to j_{W', \shriek}(\mathcal{F}|_{W'}) \to \mathcal{F} \to \mathcal{C}_{Y'}(\mathcal{F}) \to 0$, the right term vanishes outside $Y'$ and is handled by Lemma~\ref{lem:irred-dev}(2) and the induction hypothesis on $r$, whereas the left term vanishes outside the irreducible closed set $Y_1$ and is handled by Lemma~\ref{lem:irred-dev}(2) and Step~2. Hence $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{F}) = 0$.
+
+(2) Setting $U = \emptyset$ and $Z = X$ gives $\mathcal{C}_X(\mathbb{Z}_X) \cong \mathbb{Z}_X$, and sheaf cohomology $H^q(X, \mathcal{F})$ (the $q$-th right derived functor of $\Gamma(X, -) \cong \mathrm{Hom}_{\mathrm{Ab}(X)}(\mathbb{Z}_X, -)$) is canonically isomorphic to $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{F})$, which vanishes for all $q \ge d + 1$ by (1). For any open subset $U \subseteq X$ with $Z = X \setminus U$, applying $\mathrm{Ext}^*_{\mathrm{Ab}(X)}(-, \mathcal{F})$ to $0 \to \mathbb{Z}_U \to \mathbb{Z}_X \to \mathcal{C}_Z(\mathbb{Z}_X) \to 0$ yields the exact segment
+\[
+\mathrm{Ext}^d_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{F}) \longrightarrow \mathrm{Ext}^d_{\mathrm{Ab}(X)}(\mathbb{Z}_U, \mathcal{F}) \longrightarrow \mathrm{Ext}^{d + 1}_{\mathrm{Ab}(X)}\bigl(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{F}\bigr) = 0
+\]
+by (1). Since $j_{U, \shriek}$ and $(-)|_U$ are exact with $j_{U, \shriek} \dashv (-)|_U$ (so that $(-)|_U$ preserves injective sheaves), there are canonical isomorphisms $\mathrm{Ext}^d_{\mathrm{Ab}(X)}(\mathbb{Z}_U, \mathcal{F}) \cong \mathrm{Ext}^d_{\mathrm{Ab}(U)}(\mathbb{Z}_{|U|}, \mathcal{F}|_U) \cong H^d(U, \mathcal{F}|_U)$, yielding a surjective restriction homomorphism $H^d(X, \mathcal{F}) \twoheadrightarrow H^d(U, \mathcal{F}|_U)$.
+
+(3) Induct on $d$. If $d = 0$, then (1) gives $\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{F}) = 0$ for every closed $Z \subseteq X$, so $\mathcal{F}$ is flasque by Lemma~\ref{lem:ab-jshriek}(4). If $d = m + 1$, choose a short exact sequence $0 \to \mathcal{F} \to \mathcal{I} \to \mathcal{Q} \to 0$ with $\mathcal{I}$ injective (hence flasque); for every closed $Z \subseteq X$ and $r \ge m + 1$, Lemma~\ref{lem:ab-jshriek}(4) and (1) yield $\mathrm{Ext}^r_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{Q}) \cong \mathrm{Ext}^{r + 1}_{\mathrm{Ab}(X)}(\mathcal{C}_Z(\mathbb{Z}_X), \mathcal{F}) = 0$, so iterating the embedding gives a flasque resolution of $\mathcal{Q}$ of length at most $m$ and hence of $\mathcal{F}$ of length at most $m + 1$.
+\end{proof}
+
+\section{Homological Infrastructure on $\mathrm{Mod}(\mathcal{O}_X)$ and Skyscraper Injective Dimension}\label{sec:sky}
+
+Let $X$ be an arbitrary scheme. Its category of $\mathcal{O}_X$-modules $\mathrm{Mod}(\mathcal{O}_X)$ is an abelian category satisfying Grothendieck's axiom $\mathrm{AB5}$ with a generator (Lemma~\ref{lem:mod-jshriek}(3)), hence admits enough injectives and canonical $\mathrm{Ext}$ groups $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M})$. Write $\mathrm{fgt} : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Ab}(|X|)$ for the exact faithful forgetful functor; a sequence $0 \to \mathcal{M}_1 \to \mathcal{M}_2 \to \mathcal{M}_3 \to 0$ in $\mathrm{Mod}(\mathcal{O}_X)$ is short exact if and only if $0 \to (\mathcal{M}_1)_x \to (\mathcal{M}_2)_x \to (\mathcal{M}_3)_x \to 0$ is short exact for every $x \in X$.
+
+\subsection{Stalk--skyscraper adjunction and injective dimension of skyscraper modules}\label{subsec:sky-adj}
+
+For any point $x \in X$ and any $\mathcal{O}_{X, x}$-module $N$, define the \emph{skyscraper $\mathcal{O}_X$-module} $i_{x, *}(N) \in \mathrm{Mod}(\mathcal{O}_X)$ (\leandecl{skyscraper\allowbreak Module}{4314}) on open subsets $V \subseteq X$ by
+\begin{equation}\label{eq:sky-def}
+\bigl(i_{x, *}(N)\bigr)(V) := \prod_{h : x \in V} N \;\cong\;
+\begin{cases}
+N & \text{if } x \in V,\\
+0 & \text{if } x \notin V,
+\end{cases}
+\end{equation}
+where $r \in \mathcal{O}_X(V)$ acts on $f \in \prod_{h : x \in V} N$ via $\mathrm{germ}_{V, x}(r) \in \mathcal{O}_{X, x}$ and restriction along $W \subseteq V$ sends $f$ to $h_W \mapsto f(h_W)$; unique gluing holds directly on every open cover, defining $i_{x, *} : \mathrm{Mod}(\mathcal{O}_{X, x}) \to \mathrm{Mod}(\mathcal{O}_X)$. Dually, for every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ and $x \in X$, the filtered colimit $\mathcal{M}_x = \varinjlim_{x \in V} \mathcal{M}(V)$ carries a canonical $\mathcal{O}_{X, x}$-module structure (\leandecl{scheme\allowbreak Module\allowbreak Stalk\allowbreak Module}{4435}) determined on germs by $(r_x) \cdot (m_x) = (r|_W \cdot m|_W)_x$ for $r \in \mathcal{O}_X(U)$, $m \in \mathcal{M}(V)$, and $x \in W = U \cap V$, assembling into an exact functor $(-)_x : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Mod}(\mathcal{O}_{X, x})$.
+
+\begin{lemma}[{Stalk--skyscraper adjunction and $\mathrm{Ext}$ comparison}]\label{lem:sky-adj}
+Let $X$ be a scheme and $x \in X$.
+\begin{enumerate}
+\item The stalk functor $(-)_x : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Mod}(\mathcal{O}_{X, x})$ is left adjoint to $i_{x, *}$, and both functors are exact. For every $N \in \mathrm{Mod}(\mathcal{O}_{X, x})$, the counit $(i_{x, *} N)_x \xrightarrow{\sim} N$ is an $\mathcal{O}_{X, x}$-linear isomorphism; more generally, $(i_{x, *} N)_y \cong N$ whenever $x$ lies in every open neighborhood of $y$ (that is, $x$ specializes to $y$), while $(i_{x, *} N)_y = 0$ whenever some open neighborhood $V$ of $y$ omits $x$.
+\item For every $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$, every $N \in \mathrm{Mod}(\mathcal{O}_{X, x})$, and every $q \ge 0$, there is a canonical isomorphism
+\begin{equation}\label{eq:sky-ext}
+\mathrm{Ext}^q_{\mathcal{O}_X}\bigl(\mathcal{H}, i_{x, *}(N)\bigr) \;\cong\; \mathrm{Ext}^q_{\mathcal{O}_{X, x}}(\mathcal{H}_x, N).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), an $\mathcal{O}_{X, x}$-linear map $\varphi : \mathcal{M}_x \to N$ corresponds to the morphism $\mathcal{M} \to i_{x, *}(N)$ sending $m \in \mathcal{M}(V)$ to the map $h \mapsto \varphi(\mathrm{germ}_{V, x}(m))$, with two-sided inverse sending $\psi : \mathcal{M} \to i_{x, *}(N)$ to $\mathrm{germ}_{V, x}(m) \mapsto \psi_V(m)(h_V)$. If every open neighborhood of $y$ contains $x$, then every term of the colimit $\varinjlim_{y \in V} (i_{x, *} N)(V)$ equals $N$ with identity transition maps, giving $(i_{x, *} N)_y \cong N$; if $y \in V$ and $x \notin V$, then $(i_{x, *} N)(W) = 0$ for all $W \subseteq V$, so $(i_{x, *} N)_y = 0$. Exactness of $i_{x, *}$ follows on stalks. For (2), exactness of $(-)_x$ implies that its right adjoint $i_{x, *}$ preserves injectives; applying the exact functor $i_{x, *}$ to an injective resolution $0 \to N \to E^\bullet$ gives an injective resolution $0 \to i_{x, *}(N) \to i_{x, *}(E^\bullet)$ whose $\mathrm{Hom}_{\mathcal{O}_X}(\mathcal{H}, -)$-complex is isomorphic by adjunction to $\mathrm{Hom}_{\mathcal{O}_{X, x}}(\mathcal{H}_x, E^\bullet)$.
+\end{proof}
+
+\begin{theorem}[{Exact injective dimension of skyscraper $\mathcal{O}_X$-modules; \leandecl{skyscraper\allowbreak Module\string_\allowbreak injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak eq}{4737}}]\label{thm:sky-id}
+For every scheme $X$, every point $x \in X$, and every $\mathcal{O}_{X, x}$-module $N$,
+\begin{equation}\label{eq:sky-id}
+\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}\bigl(i_{x, *}(N)\bigr) = \mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{X, x})}(N).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $(i_{x, *} N)_x \cong N$, one has $i_{x, *}(N) = 0$ if and only if $N = 0$, handling the value $-\infty$. It therefore suffices to check that for every integer $n \ge 0$, $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(i_{x, *}(N)) \le n$ holds if and only if $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{X, x})}(N) \le n$. If $\mathrm{id}_{\mathcal{O}_{X, x}}(N) \le n$, then Lemma~\ref{lem:sky-adj}(2) yields $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, i_{x, *}(N)) \cong \mathrm{Ext}^q_{\mathcal{O}_{X, x}}(\mathcal{H}_x, N) = 0$ for every $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$ and $q \ge n + 1$. Conversely, if $\mathrm{id}_{\mathcal{O}_X}(i_{x, *}(N)) \le n$, then for any $L \in \mathrm{Mod}(\mathcal{O}_{X, x})$ and $q \ge n + 1$, putting $\mathcal{H} := i_{x, *}(L)$ and combining parts~(1) and~(2) of Lemma~\ref{lem:sky-adj} gives
+\[
+\mathrm{Ext}^q_{\mathcal{O}_{X, x}}(L, N) \;\cong\; \mathrm{Ext}^q_{\mathcal{O}_{X, x}}(\mathcal{H}_x, N) \;\cong\; \mathrm{Ext}^q_{\mathcal{O}_X}\bigl(i_{x, *}(L), i_{x, *}(N)\bigr) = 0,
+\]
+whence $\mathrm{id}_{\mathcal{O}_{X, x}}(N) \le n$.
+\end{proof}
+
+\subsection{Module extension by zero, flasque injectives, local cohomology transfer, and open-cover descent}\label{subsec:mod-jshriek}
+
+For an open subscheme $j_U : U \hookrightarrow X$, the presheaf $j^{\mathrm{pre}}_{U, \shriek}(\mathcal{F})$ ($\mathcal{F} \in \mathrm{Mod}(\mathcal{O}_U)$) carries a natural presheaf-of-$\mathcal{O}_X$-modules structure (with $\mathcal{O}_X(V) = \mathcal{O}_U(V)$ acting on $\mathcal{F}(V)$ whenever $V \subseteq U$), and its module sheafification defines $j_{U, \shriek} : \mathrm{Mod}(\mathcal{O}_U) \to \mathrm{Mod}(\mathcal{O}_X)$, satisfying $\mathrm{fgt}_X \circ j_{U, \shriek} \cong j^{\mathrm{Ab}}_{U, \shriek} \circ \mathrm{fgt}_U$.
+
+\begin{lemma}[{Module extension by zero, $\mathcal{C}_Z$ on $\mathrm{Mod}(\mathcal{O}_X)$, and flasque injectives}]\label{lem:mod-jshriek}
+Let $X$ be a scheme, $U \subseteq X$ an open subscheme, and $Z = X \setminus U$.
+\begin{enumerate}
+\item The functor $j_{U, \shriek} : \mathrm{Mod}(\mathcal{O}_U) \to \mathrm{Mod}(\mathcal{O}_X)$ is left adjoint to restriction $(-)|_U : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Mod}(\mathcal{O}_U)$, both functors are exact, and for all $\mathcal{F} \in \mathrm{Mod}(\mathcal{O}_U)$, $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$, and $q \ge 0$,
+\begin{equation}\label{eq:mod-jshriek-ext}
+\mathrm{Ext}^q_{\mathcal{O}_X}(j_{U, \shriek}\mathcal{F}, \mathcal{M}) \;\cong\; \mathrm{Ext}^q_{\mathcal{O}_U}(\mathcal{F}, \mathcal{M}|_U).
+\end{equation}
+\item For every $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$, the counit $\varepsilon_{U, \mathcal{H}} : j_{U, \shriek}(\mathcal{H}|_U) \to \mathcal{H}$ is a monomorphism; setting $\mathcal{C}_Z(\mathcal{H}) := \mathrm{coker}(\varepsilon_{U, \mathcal{H}})$, the functor $\mathcal{C}_Z : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Mod}(\mathcal{O}_X)$ is exact, preserves arbitrary coproducts, fits into $0 \to j_{U, \shriek}(\mathcal{H}|_U) \to \mathcal{H} \to \mathcal{C}_Z(\mathcal{H}) \to 0$, and has stalks $0$ on $U$ and $\mathcal{H}_x$ on $Z$.
+\item Setting $\mathcal{O}_{U, \shriek} := j_{U, \shriek}(\mathcal{O}_U) \in \mathrm{Mod}(\mathcal{O}_X)$, one has functorial isomorphisms $\mathrm{Hom}_{\mathcal{O}_X}(\mathcal{O}_{U, \shriek}, \mathcal{M}) \cong \mathcal{M}(U)$ and $\mathrm{Hom}_{\mathcal{O}_X}(\mathcal{C}_Z(\mathcal{O}_X), \mathcal{M}) \cong \Gamma_Z(|X|, \mathrm{fgt}(\mathcal{M}))$, the family $\{\mathcal{O}_{U, \shriek}\}_{U \in \mathrm{Opens}(X)}$ generates $\mathrm{Mod}(\mathcal{O}_X)$, and every injective object $\mathcal{J} \in \mathrm{Mod}(\mathcal{O}_X)$ has flasque underlying abelian sheaf $\mathrm{fgt}(\mathcal{J})$.
+\item \emph{(Module local cohomology vanishing.)} If $|X|$ is Noetherian with $\dim X \le d$, then for every open $U \subseteq X$ ($Z = X \setminus U$), every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$, and every $q \ge d + 1$,
+\begin{equation}\label{eq:mod-loc-van}
+\mathrm{Ext}^q_{\mathcal{O}_X}\bigl(\mathcal{C}_Z(\mathcal{O}_X), \mathcal{M}\bigr) = 0, \qquad
+\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{O}_X, \mathcal{M}) = 0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(1) and~(2) follow from the presheaf adjunction, module sheafification, and $\mathrm{fgt}_X \circ j_{U, \shriek} \cong j^{\mathrm{Ab}}_{U, \shriek} \circ \mathrm{fgt}_U$ combined with Lemma~\ref{lem:ab-jshriek}(1)--(2); exactness of $j_{U, \shriek}$ and $(-)|_U$ implies that $(-)|_U$ preserves injectives, yielding \eqref{eq:mod-jshriek-ext}. For (3), evaluation at $1 \in \mathcal{O}_U(U)$ gives $\mathrm{Hom}_{\mathcal{O}_X}(\mathcal{O}_{U, \shriek}, \mathcal{M}) \cong \mathrm{Hom}_{\mathcal{O}_U}(\mathcal{O}_U, \mathcal{M}|_U) \cong \mathcal{M}(U)$, and applying $\mathrm{Hom}_{\mathcal{O}_X}(-, \mathcal{M})$ to $0 \to \mathcal{O}_{U, \shriek} \to \mathcal{O}_X \to \mathcal{C}_Z(\mathcal{O}_X) \to 0$ gives $\Gamma_Z(|X|, \mathrm{fgt}(\mathcal{M}))$. For every open inclusion $W \subseteq V$, the canonical map $\mathcal{O}_{W, \shriek} \to \mathcal{O}_{V, \shriek}$ is a monomorphism (since its composite with $\mathcal{O}_{V, \shriek} \hookrightarrow \mathcal{O}_X$ is $\mathcal{O}_{W, \shriek} \hookrightarrow \mathcal{O}_X$); hence when $\mathcal{J}$ is injective, every section $s \in \mathcal{J}(W) \cong \mathrm{Hom}_{\mathcal{O}_X}(\mathcal{O}_{W, \shriek}, \mathcal{J})$ extends across $\mathcal{O}_{W, \shriek} \hookrightarrow \mathcal{O}_{V, \shriek}$ to $\mathcal{J}(V)$, showing that $\mathrm{fgt}(\mathcal{J})$ is flasque \cite[Lemma~III.2.4]{Har77}.
+
+For (4), choose an injective resolution $0 \to \mathcal{M} \to \mathcal{J}^\bullet$ in $\mathrm{Mod}(\mathcal{O}_X)$. Each $\mathrm{fgt}(\mathcal{J}^k)$ is flasque by (3) and hence acyclic for $\Gamma_Z(|X|, -) \cong \mathrm{Hom}_{\mathrm{Ab}(|X|)}(\mathcal{C}_Z(\mathbb{Z}_{|X|}), -)$ by Lemma~\ref{lem:ab-jshriek}(4). Functoriality of $\mathrm{Hom}_{\mathcal{O}_X}(\mathcal{C}_Z(\mathcal{O}_X), \mathcal{J}^k) \cong \Gamma_Z(|X|, \mathrm{fgt}(\mathcal{J}^k))$ yields canonical isomorphisms
+\[
+\mathrm{Ext}^k_{\mathcal{O}_X}\bigl(\mathcal{C}_Z(\mathcal{O}_X), \mathcal{M}\bigr) \;\cong\; \mathrm{Ext}^k_{\mathrm{Ab}(|X|)}\bigl(\mathcal{C}_Z(\mathbb{Z}_{|X|}), \mathrm{fgt}(\mathcal{M})\bigr)
+\]
+for all $k \ge 0$. Theorem~\ref{thm:grothendieck}(1) gives vanishing for all $q \ge d + 1$, and $U = \emptyset$ gives $\mathcal{C}_X(\mathcal{O}_X) \cong \mathcal{O}_X$.
+\end{proof}
+
+\begin{lemma}[{Finite-open-cover descent for injective dimension}]\label{lem:cover-desc}
+Let $X$ be a scheme covered by finitely many open subschemes $X = U_1 \cup \dots \cup U_m$, let $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$, and let $n \ge 0$ be an integer. If $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{U_k})}(\mathcal{M}|_{U_k}) \le n$ for every $k \in \{1, \dots, m\}$, then $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$.
+\end{lemma}
+
+\begin{proof}
+An induction on $r \ge 0$ shows that for any open subsets $V_1, \dots, V_r \subseteq X$ with $\mathrm{id}_{\mathcal{O}_{V_k}}(\mathcal{M}|_{V_k}) \le n$ and any $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$ whose stalks vanish outside $V_1 \cup \dots \cup V_r$, one has $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) = 0$ for all $q \ge n + 1$. For $r = 0$, $\mathcal{H} = 0$ on stalks. For $r \ge 1$, put $Z_1 = X \setminus V_1$ and apply $\mathrm{Ext}^q_{\mathcal{O}_X}(-, \mathcal{M})$ to $0 \to j_{V_1, \shriek}(\mathcal{H}|_{V_1}) \to \mathcal{H} \to \mathcal{C}_{Z_1}(\mathcal{H}) \to 0$:
+\[
+\mathrm{Ext}^q_{\mathcal{O}_X}\bigl(\mathcal{C}_{Z_1}(\mathcal{H}), \mathcal{M}\bigr) \longrightarrow \mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) \longrightarrow \mathrm{Ext}^q_{\mathcal{O}_X}\bigl(j_{V_1, \shriek}(\mathcal{H}|_{V_1}), \mathcal{M}\bigr).
+\]
+By Lemma~\ref{lem:mod-jshriek}(1), the right term equals $\mathrm{Ext}^q_{\mathcal{O}_{V_1}}(\mathcal{H}|_{V_1}, \mathcal{M}|_{V_1}) = 0$ since $q \ge n + 1$. By Lemma~\ref{lem:mod-jshriek}(2), the stalks of $\mathcal{C}_{Z_1}(\mathcal{H})$ vanish outside $V_2 \cup \dots \cup V_r$, so the left term vanishes by the induction hypothesis, forcing $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) = 0$. Setting $(V_1, \dots, V_m) = (U_1, \dots, U_m)$ yields $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$.
+\end{proof}
+
+\section{Affine Codimension Devissage, the $2d$ Bound, and Proof of Theorem~\ref{thm:main-2d}}\label{sec:proof-2d}
+
+Let $A$ be a commutative ring and set $X = \mathrm{Spec}\,A$. Write $\widetilde{(-)} : \mathrm{Mod}(A) \to \mathrm{Mod}(\mathcal{O}_X)$ for the associated-sheaf functor, left adjoint to $\Gamma(X, -) : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Mod}(A)$. Since $(\widetilde{K})_{\mathfrak{q}} \cong K_{\mathfrak{q}}$ is exact localization at $\mathfrak{q}$ for every $\mathfrak{q} \in X$, the functor $\widetilde{(-)}$ is exact, preserves arbitrary coproducts, and satisfies $\widetilde{A} \cong \mathcal{O}_X$.
+
+\subsection{Skyscrapers as closed-support truncations of quasi-coherent sheaves}\label{subsec:sky-qcoh}
+
+For each prime ideal $\mathfrak{p} \in X = \mathrm{Spec}\,A$, put
+\[
+U_{\mathfrak{p}} := X \setminus V(\mathfrak{p}) = \{\mathfrak{q} \in \mathrm{Spec}\,A : \mathfrak{p} \not\subseteq \mathfrak{q}\},
+\]
+the open complement of the irreducible closed subset $V(\mathfrak{p}) = \overline{\{\mathfrak{p}\}}$.
+
+\begin{lemma}[{Truncated quasi-coherent $\mathrm{Ext}$ bound}]\label{lem:trunc-qcoh}
+Let $A$ be a Noetherian ring with $\dim A \le d$ ($d \in \mathbb{N}$), let $U \subseteq X = \mathrm{Spec}\,A$ be open with $Z = X \setminus U$, and let $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$. For every integer $k \ge 0$ and every $A$-module $K$ with $\mathrm{pd}_A(K) \le k$,
+\begin{equation}\label{eq:trunc-qcoh}
+\mathrm{Ext}^q_{\mathcal{O}_X}\bigl(\mathcal{C}_Z(\widetilde{K}), \mathcal{M}\bigr) = 0 \qquad \text{for all } q \ge d + k + 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The composite $\mathcal{T} := \mathcal{C}_Z \circ \widetilde{(-)} : \mathrm{Mod}(A) \to \mathrm{Mod}(\mathcal{O}_X)$ is exact and preserves arbitrary coproducts by Lemma~\ref{lem:mod-jshriek}(2). For any free $A$-module $F = \bigoplus_{i \in I} A$, one has $\mathcal{T}(F) \cong \bigoplus_{i \in I} \mathcal{C}_Z(\mathcal{O}_X)$, so for every $r \ge d + 1$,
+\[
+\mathrm{Ext}^r_{\mathcal{O}_X}(\mathcal{T}(F), \mathcal{M}) \;\cong\; \prod_{i \in I} \mathrm{Ext}^r_{\mathcal{O}_X}\bigl(\mathcal{C}_Z(\mathcal{O}_X), \mathcal{M}\bigr) = 0
+\]
+by Lemma~\ref{lem:mod-jshriek}(4), since $\dim X = \dim A \le d$. Passing to direct summands gives $\mathrm{Ext}^r_{\mathcal{O}_X}(\mathcal{T}(P), \mathcal{M}) = 0$ for every projective $A$-module $P$ and every $r \ge d + 1$, proving the case $k = 0$. For $k = m + 1$, choose a surjection $F_0 = \bigoplus_{a \in K} A \twoheadrightarrow K$ with kernel $K_1$; then $\mathrm{pd}_A(K_1) \le m$, and applying $\mathrm{Ext}^*_{\mathcal{O}_X}(-, \mathcal{M})$ to the exact sequence $0 \to \mathcal{T}(K_1) \to \mathcal{T}(F_0) \to \mathcal{T}(K) \to 0$ gives
+\[
+\mathrm{Ext}^{q - 1}_{\mathcal{O}_X}(\mathcal{T}(K_1), \mathcal{M}) \longrightarrow \mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{T}(K), \mathcal{M}) \longrightarrow \mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{T}(F_0), \mathcal{M})
+\]
+for every $q \ge d + m + 2$. Both outer groups vanish (the right since $q \ge d + 1$, the left by induction since $q - 1 \ge d + m + 1$), so $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{T}(K), \mathcal{M}) = 0$.
+\end{proof}
+
+\begin{lemma}[{Closed-support quasi-coherent presentation of skyscraper modules}]\label{lem:sky-qcoh}
+Let $A$ be a commutative ring, $\mathfrak{p} \in X = \mathrm{Spec}\,A$, and $N \in \mathrm{Mod}(\mathcal{O}_{X, \mathfrak{p}})$. Write $N_A := \Gamma(X, i_{\mathfrak{p}, *}(N)) \cong N$ with $A$ acting through $A \to \mathcal{O}_{X, \mathfrak{p}}$. Then the counit $\widetilde{N_A} \to i_{\mathfrak{p}, *}(N)$ descends uniquely to an isomorphism in $\mathrm{Mod}(\mathcal{O}_X)$:
+\begin{equation}\label{eq:omega-iso}
+\omega : \mathcal{C}_{V(\mathfrak{p})}\bigl(\widetilde{N_A}\bigr) \xrightarrow{\;\sim\;} i_{\mathfrak{p}, *}(N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every $\mathfrak{q} \in U_{\mathfrak{p}}$ lies in the open set $U_{\mathfrak{p}}$ omitting $\mathfrak{p}$, so $(i_{\mathfrak{p}, *}(N))_{\mathfrak{q}} = 0$ by Lemma~\ref{lem:sky-adj}(1), and hence $j_{U_{\mathfrak{p}}, \shriek}(i_{\mathfrak{p}, *}(N)|_{U_{\mathfrak{p}}}) = 0$. Naturality of $\varepsilon_{U_{\mathfrak{p}}}$ implies that $j_{U_{\mathfrak{p}}, \shriek}((\widetilde{N_A})|_{U_{\mathfrak{p}}}) \to \widetilde{N_A} \to i_{\mathfrak{p}, *}(N)$ vanishes, inducing $\omega : \mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_A}) \to i_{\mathfrak{p}, *}(N)$. For $\mathfrak{q} \in U_{\mathfrak{p}}$, both stalks are $0$. For $\mathfrak{q} \notin U_{\mathfrak{p}}$, one has $\mathfrak{p} \subseteq \mathfrak{q}$, so $A \setminus \mathfrak{q} \subseteq A \setminus \mathfrak{p}$; every $s \in A \setminus \mathfrak{q}$ maps to a unit in $\mathcal{O}_{X, \mathfrak{p}} \cong A_{\mathfrak{p}}$ and acts invertibly on $N_A$, making the localization map $N_A \to (N_A)_{\mathfrak{q}} \cong (\widetilde{N_A})_{\mathfrak{q}}$ bijective. At the same time, $\mathfrak{p}$ lies in every open neighborhood of $\mathfrak{q}$ (if $\mathfrak{q} \in D(f)$, then $f \notin \mathfrak{q}$, so $f \notin \mathfrak{p}$), whence $(i_{\mathfrak{p}, *}(N))_{\mathfrak{q}} \cong N$ by Lemma~\ref{lem:sky-adj}(1), the projection $(\widetilde{N_A})_{\mathfrak{q}} \to \mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_A})_{\mathfrak{q}}$ is an isomorphism by Lemma~\ref{lem:mod-jshriek}(2), and the composite $N_A \xrightarrow{\sim} (\widetilde{N_A})_{\mathfrak{q}} \xrightarrow{\sim} \mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_A})_{\mathfrak{q}} \xrightarrow{\omega_{\mathfrak{q}}} (i_{\mathfrak{p}, *}(N))_{\mathfrak{q}} \xrightarrow{\sim} N$ is the canonical identification $N_A \cong N$. Thus $\omega$ is a stalkwise isomorphism.
+\end{proof}
+
+\subsection{Noetherian direct sums of skyscrapers and affine codimension devissage}\label{subsec:codim-dev}
+
+\begin{lemma}[{Noetherian direct sums of skyscraper modules}]\label{lem:noeth-dsum}
+Let $X$ be a scheme with Noetherian underlying space $|X|$, let $(x_\alpha)_{\alpha \in I}$ be a family of points of $X$, and let $N_\alpha \in \mathrm{Mod}(\mathcal{O}_{X, x_\alpha})$. Define $\mathcal{D}$ on open subsets $V \subseteq X$ by
+\[
+\mathcal{D}(V) := \Bigl\{ f \in \prod_{\alpha \in I} \bigl(i_{x_\alpha, *}(N_\alpha)\bigr)(V) \;:\; \{\alpha \in I : f_\alpha \ne 0\} \text{ is finite}\Bigr\}.
+\]
+Then $\mathcal{D}$ is a sheaf of $\mathcal{O}_X$-modules (without sheafification) and the natural comparison morphism $\bigoplus_{\alpha \in I} i_{x_\alpha, *}(N_\alpha) \to \mathcal{D}$ is an isomorphism in $\mathrm{Mod}(\mathcal{O}_X)$.
+\end{lemma}
+
+\begin{proof}
+Coordinatewise gluing of any compatible family $(s^{(\beta)})_{\beta \in B}$ of local sections over an open cover $V = \bigcup_{\beta \in B} W_\beta$ preserves finite support because $V$ is quasi-compact: choosing a finite subcover $V = \bigcup_{\beta \in B_0} W_\beta$, the support of the glued section is contained in the finite union $\bigcup_{\beta \in B_0} \mathrm{supp}(s^{(\beta)})$. For each point $y \in X$, the induced stalk map $\bigoplus_\alpha (i_{x_\alpha, *} N_\alpha)_y \to \mathcal{D}_y$ is injective via the coordinate projections $\mathcal{D} \to i_{x_\alpha, *}(N_\alpha)$ and surjective because every germ $\mathrm{germ}_{V, y}(f) \in \mathcal{D}_y$ comes from a finitely supported section $f \in \mathcal{D}(V)$, which is a finite sum of coordinate inclusions.
+\end{proof}
+
+\begin{lemma}[{Finiteness of minimal-height support and affine codimension devissage}]\label{lem:codim-dev}
+Let $A$ be a Noetherian ring with $\dim A \le d$ ($d \in \mathbb{N}$), and put $X = \mathrm{Spec}\,A$.
+\begin{enumerate}
+\item Let $c \ge 0$ be an integer and let $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$ satisfy $\mathcal{H}_{\mathfrak{q}} = 0$ for all $\mathfrak{q} \in X$ with $\mathrm{ht}(\mathfrak{q}) < c$. For every open subset $V \subseteq X$ and every $s \in \mathcal{H}(V)$, the set
+\[
+S_c(V, s) := \{\mathfrak{p} \in V : \mathrm{ht}(\mathfrak{p}) = c \text{ and } \mathrm{germ}_{V, \mathfrak{p}}(s) \ne 0\}
+\]
+is finite.
+\item Let $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ and $n \ge 0$. If $\mathrm{Ext}^q_{\mathcal{O}_X}(i_{\mathfrak{p}, *}(N), \mathcal{M}) = 0$ for every $\mathfrak{p} \in X$, every $N \in \mathrm{Mod}(\mathcal{O}_{X, \mathfrak{p}})$, and every $q \ge n + 1$, then $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Put $E := \{\mathfrak{q} \in V : \mathrm{germ}_{V, \mathfrak{q}}(s) \ne 0\}$. Its complement $V \setminus E$ is open in $V$ (since $\mathrm{germ}_{V, \mathfrak{q}}(s) = 0$ implies $s|_W = 0$ on some open neighborhood $W \subseteq V$ of $\mathfrak{q}$), so $E$ is closed in the Noetherian subspace $V$, hence Noetherian and expressible as a finite union $E = Z_1 \cup \dots \cup Z_r$ of nonempty irreducible closed subsets of $E$ (with $r = 0$ when $E = \emptyset$). Every $\mathfrak{p}' \in S_c(V, s)$ is minimal in $E$ under inclusion: if $\mathfrak{q} \in E$ and $\mathfrak{q} \subsetneq \mathfrak{p}'$, then $\mathrm{ht}(\mathfrak{q}) < \mathrm{ht}(\mathfrak{p}') = c$, forcing $\mathcal{H}_{\mathfrak{q}} = 0$ and contradicting $\mathfrak{q} \in E$. For each $Z_k$, its closure in the sober space $X = \mathrm{Spec}\,A$ is $\overline{Z_k} = V(\mathfrak{q}_k)$ for a unique generic point $\mathfrak{q}_k \in X$. Since the open set $V$ meets $Z_k$, one has $\mathfrak{q}_k \in \overline{Z_k} \cap V = Z_k \subseteq E$. Every $\mathfrak{p} \in Z_k \cap S_c(V, s)$ lies in $V(\mathfrak{q}_k)$, so $\mathfrak{q}_k \subseteq \mathfrak{p}$, and minimality of $\mathfrak{p}$ in $E$ gives $\mathfrak{p} = \mathfrak{q}_k$. Hence $|S_c(V, s)| \le r < \infty$.
+
+(2) Proceed by induction on $k \in \{0, 1, \dots, d + 1\}$ to show that $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) = 0$ for every $q \ge n + 1$ and every $\mathcal{H} \in \mathrm{Mod}(\mathcal{O}_X)$ whose stalks vanish whenever $\mathrm{ht}(\mathfrak{q}) < d + 1 - k$. For $k = 0$, every $\mathfrak{q} \in X$ satisfies $\mathrm{ht}(\mathfrak{q}) \le \dim A \le d < d + 1$, so $\mathcal{H} = 0$. For the step $k \to k + 1$ with $k \le d$, put $c := d - k \in \{0, \dots, d\}$, set $I_c := \{\mathfrak{p} \in X : \mathrm{ht}(\mathfrak{p}) = c\}$, and form the Noetherian direct sum $\mathcal{D}_c \cong \bigoplus_{\mathfrak{p} \in I_c} i_{\mathfrak{p}, *}(\mathcal{H}_{\mathfrak{p}})$ of Lemma~\ref{lem:noeth-dsum}. By (1), sending $s \in \mathcal{H}(V)$ to $(h_{\mathfrak{p}} \mapsto \mathrm{germ}_{V, \mathfrak{p}}(s))_{\mathfrak{p} \in I_c}$ has finite support and defines a morphism $\psi : \mathcal{H} \to \mathcal{D}_c$ in $\mathrm{Mod}(\mathcal{O}_X)$. Consider any $\mathfrak{q} \in X$ with $\mathrm{ht}(\mathfrak{q}) < c + 1$:
+\begin{itemize}
+\item If $\mathrm{ht}(\mathfrak{q}) < c$, then $\mathcal{H}_{\mathfrak{q}} = 0$, and every $\mathfrak{p} \in I_c$ satisfies $\mathfrak{p} \not\subseteq \mathfrak{q}$, so $\mathfrak{q} \in U_{\mathfrak{p}}$; shrinking any neighborhood $V$ of $\mathfrak{q}$ by $\bigcap_{\mathfrak{p} \in \mathrm{supp}(f)} U_{\mathfrak{p}}$ kills every $f \in \mathcal{D}_c(V)$, so $(\mathcal{D}_c)_{\mathfrak{q}} = 0$ and $\psi_{\mathfrak{q}}$ is an isomorphism.
+\item If $\mathrm{ht}(\mathfrak{q}) = c$, then $\mathfrak{q} \in I_c$, and every $\mathfrak{p} \in I_c \setminus \{\mathfrak{q}\}$ satisfies $\mathfrak{p} \not\subseteq \mathfrak{q}$ (as both have finite height $c$), so $\mathfrak{q} \in U_{\mathfrak{p}}$; projection onto the $\mathfrak{q}$-coordinate gives a left inverse to $\psi_{\mathfrak{q}}$, and intersecting with the finitely many opens $U_{\mathfrak{p}}$ for $\mathfrak{p} \in \mathrm{supp}(f) \setminus \{\mathfrak{q}\}$ together with those from $S_c(V_0, s_0) \setminus \{\mathfrak{q}\}$ for a local representative $(V_0, s_0)$ of $f_{\mathfrak{q}}$ proves surjectivity of $\psi_{\mathfrak{q}}$.
+\end{itemize}
+Factor $\psi$ into two short exact sequences in $\mathrm{Mod}(\mathcal{O}_X)$,
+\[
+0 \longrightarrow \mathcal{K} \longrightarrow \mathcal{H} \longrightarrow \mathcal{I} \longrightarrow 0, \qquad
+0 \longrightarrow \mathcal{I} \longrightarrow \mathcal{D}_c \longrightarrow \mathcal{Q} \longrightarrow 0,
+\]
+with $\mathcal{K} = \ker\psi$, $\mathcal{I} = \mathrm{coim}\,\psi$, and $\mathcal{Q} = \mathrm{coker}\,\psi$. Both $\mathcal{K}$ and $\mathcal{Q}$ have zero stalks at all primes of height strictly below $c + 1 = d + 1 - k$, so the induction hypothesis gives $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{K}, \mathcal{M}) = 0$ and $\mathrm{Ext}^{q + 1}_{\mathcal{O}_X}(\mathcal{Q}, \mathcal{M}) = 0$ for all $q \ge n + 1$. By Lemma~\ref{lem:noeth-dsum} and the skyscraper hypothesis,
+\[
+\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{D}_c, \mathcal{M}) \;\cong\; \prod_{\mathfrak{p} \in I_c} \mathrm{Ext}^q_{\mathcal{O}_X}\bigl(i_{\mathfrak{p}, *}(\mathcal{H}_{\mathfrak{p}}), \mathcal{M}\bigr) = 0.
+\]
+Exactness of $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{D}_c, \mathcal{M}) \to \mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{I}, \mathcal{M}) \to \mathrm{Ext}^{q + 1}_{\mathcal{O}_X}(\mathcal{Q}, \mathcal{M})$ yields $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{I}, \mathcal{M}) = 0$, and exactness of $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{I}, \mathcal{M}) \to \mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) \to \mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{K}, \mathcal{M})$ yields $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{H}, \mathcal{M}) = 0$. Setting $k = d + 1$ renders $\mathrm{ht}(\mathfrak{q}) < 0$ vacuous and proves $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-2d}}\label{subsec:pf-main-2d}
+
+In Theorem~\ref{thm:main-2d}, Clause~(1) is recorded in \leandecl{in\allowbreak jec\allowbreak tive\allowbreak Di\allowbreak men\allowbreak sion\string_\allowbreak le\string_\allowbreak two\string_\allowbreak mul\string_\allowbreak krull\allowbreak Dim}{6384}, the two-sided global bound of Clause~(2) is recorded in \leandecl{global\allowbreak In\allowbreak jec\allowbreak tive\allowbreak Di\allowbreak men\allowbreak sion\string_\allowbreak bounds}{6506}, and the main answer of Clause~(3) is recorded in \leandecl{math\allowbreak over\allowbreak flow\string_\allowbreak 112786}{6523}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-2d}]
+(1) Let $X$ be a regular Noetherian scheme with $\dim X \le d$ ($d \in \mathbb{N}$), and let $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$. Choose a finite affine open cover $X = U_1 \cup \dots \cup U_m$ with $U_k \cong \mathrm{Spec}\,A_k$ and $A_k = \Gamma(X, U_k)$ Noetherian. For each prime $\mathfrak{p} \subset A_k$ with corresponding point $x \in U_k \subseteq X$, the localization $(A_k)_{\mathfrak{p}} \cong \mathcal{O}_{X, x}$ is regular local, so $A_k$ is a regular ring with $\dim A_k = \dim U_k \le \dim X \le d$. By Lemma~\ref{lem:cover-desc} and invariance of injective dimension under the equivalence $\mathrm{Mod}(\mathcal{O}_{U_k}) \simeq \mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A_k})$, it suffices to show $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A})}(\mathcal{N}) \le 2d$ for every regular ring $A$ with $\dim A \le d$ and every $\mathcal{N} \in \mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A})$. Apply Lemma~\ref{lem:codim-dev}(2) with $n = 2d$: for every $\mathfrak{p} \in \mathrm{Spec}\,A$, every $N \in \mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A, \mathfrak{p}})$, and every $q \ge 2d + 1$, putting $N_A = \Gamma(\mathrm{Spec}\,A, i_{\mathfrak{p}, *}(N))$, Corollary~\ref{cor:abs-global} gives $\mathrm{pd}_A(N_A) \le d$, Lemma~\ref{lem:trunc-qcoh} (with $k = d$ and $Z = V(\mathfrak{p})$) gives $\mathrm{Ext}^q_{\mathcal{O}_{\mathrm{Spec}\,A}}(\mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_A}), \mathcal{N}) = 0$, and Lemma~\ref{lem:sky-qcoh} yields $\mathrm{Ext}^q_{\mathcal{O}_{\mathrm{Spec}\,A}}(i_{\mathfrak{p}, *}(N), \mathcal{N}) = 0$.
+
+(2) Assume $\dim X = d \in \mathbb{N}$. Part~(1) yields $D(X) \le 2d$. For $D(X) \ge d$, pick a finite affine open cover $X = U_1 \cup \dots \cup U_m$ with $A_k = \Gamma(X, U_k)$. Necessarily $\dim A_{k_0} = d$ for some $k_0$: if $d = 0$ and $\dim A_k = -\infty$ for all $k$, then $X = \emptyset$ and $\dim X = -\infty \ne 0$; if $d = d' + 1$ and $\dim A_k \le d'$ for all $k$, then any strict chain $Z_0 \subsetneq \dots \subsetneq Z_\ell$ of irreducible closed subsets of $X$ meets some $U_k$ at $Z_0$, and irreducibility keeps $Z_0 \cap U_k \subsetneq \dots \subsetneq Z_\ell \cap U_k$ strict, forcing $\ell \le \dim U_k \le d'$ and $\dim X \le d'$. Choose a prime ideal $\mathfrak{m} \subset A_{k_0}$ of height $\mathrm{ht}(\mathfrak{m}) = d$, corresponding to $x \in U_{k_0} \subseteq X$; then $\mathcal{O}_{X, x} \cong (A_{k_0})_{\mathfrak{m}}$ is regular local of dimension $d$ with residue field $k(x)$, and Theorems~\ref{thm:sky-id} and~\ref{thm:abs-local}(2) give
+\[
+\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}\bigl(i_{x, *}(k(x))\bigr) = \mathrm{id}_{\mathcal{O}_{X, x}}(k(x)) = d,
+\]
+whence $D(X) \ge d$.
+
+(3) If $\dim X \ne +\infty$, then either $\dim X = -\infty \le 0$ or $\dim X = d \in \mathbb{N}$; in both cases $\dim X \le d$ for some $d \in \mathbb{N}$, so (1) gives $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le 2d$, and in particular $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \ne +\infty$.
+\end{proof}
+
+\section{Sharp Low-Dimensional Global Dimensions, Local $2d - 1$ Bound, and the $\mathrm{Spec}\,\mathbb{Z}$ Separation}\label{sec:proof-sharp}
+
+This section establishes all five clauses of Theorem~\ref{thm:sharp}. When $\dim X = 0$, Theorem~\ref{thm:main-2d}(2) immediately yields $0 \le D(X) \le 2 \cdot 0 = 0$, proving Theorem~\ref{thm:sharp}(1) (\leandecl{global\allowbreak Injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak eq\string_\allowbreak zero\string_\allowbreak of\string_\allowbreak krull\allowbreak Dim\string_\allowbreak zero}{6542}).
+
+\subsection{Universal global dimension $1$ in Krull dimension $1$}\label{subsec:dim1}
+
+The proof of Theorem~\ref{thm:sharp}(2) reduces to an affine regular Noetherian integral domain $A$ with $\dim A \le 1$ (a field or a Dedekind domain). On $X = \mathrm{Spec}\,A$, explicit two-term injective resolutions in $\mathrm{Mod}(\mathcal{O}_X)$ are constructed from the generic-point adjunction unit $u : \mathcal{M} \to i_{\eta, *}(\mathcal{M}_\eta)$ together with an injectivity criterion for infinite Noetherian direct sums of injective closed-point skyscraper modules.
+
+\begin{lemma}[{Divisibility implies injectivity over regular local rings of dimension at most $1$}]\label{lem:dvr-div}
+Let $(R, \mathfrak{m})$ be a regular local ring with $\dim R \le 1$, and let $E$ be a divisible $R$-module (for every $a \in R \setminus \{0\}$ and $e \in E$, there exists $w \in E$ with $a w = e$). Then $E$ is an injective $R$-module.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:reg-dom}, $R$ is an integral domain, and $\mu(\mathfrak{m}) = \dim R \le 1$. Every ideal $I \subseteq R$ is principal: if $I = 0$ or $I = R$, then $I = (0)$ or $I = (1)$; otherwise $0 \subsetneq I \subseteq \mathfrak{m}$, forcing $\mu(\mathfrak{m}) = 1$ and $\mathfrak{m} = (\pi)$ for a uniformizer $\pi \in R$. By Krull's intersection theorem $\bigcap_{n \ge 0} \mathfrak{m}^n = 0$, there is a least $k \ge 0$ with $I \not\subseteq \mathfrak{m}^{k + 1}$; then $I \subseteq (\pi^k)$, and any $z \in I \setminus \mathfrak{m}^{k + 1}$ writes as $z = u \pi^k$ with $u \notin \mathfrak{m}$, hence $u \in R^\times$, giving $I = (\pi^k)$. By Baer's criterion, any $R$-linear map $g : (a) \to E$ extends by $0$ if $a = 0$, and by $r \mapsto r w$ (where $a w = g(a)$) if $a \ne 0$, since $(c a) w = c g(a) = g(c a)$.
+\end{proof}
+
+\begin{lemma}[{Generator Baer criterion for $\mathrm{Mod}(\mathcal{O}_X)$}]\label{lem:sheaf-baer}
+Let $X$ be a scheme and $\mathcal{D} \in \mathrm{Mod}(\mathcal{O}_X)$. Suppose that for every open subset $W \subseteq X$, every monomorphism $\iota : \mathcal{S} \hookrightarrow \mathcal{O}_{W, \shriek}$ in $\mathrm{Mod}(\mathcal{O}_X)$, and every morphism $f : \mathcal{S} \to \mathcal{D}$, there exists $g : \mathcal{O}_{W, \shriek} \to \mathcal{D}$ with $g \circ \iota = f$. Then $\mathcal{D}$ is injective in $\mathrm{Mod}(\mathcal{O}_X)$.
+\end{lemma}
+
+\begin{proof}
+Given a monomorphism $\iota_0 : \mathcal{E} \hookrightarrow \mathcal{B}$ in $\mathrm{Mod}(\mathcal{O}_X)$ and $f_0 : \mathcal{E} \to \mathcal{D}$, order the poset $\mathcal{P}$ of pairs $(\mathcal{A}, g)$ consisting of a subobject $\mathcal{A} \subseteq \mathcal{B}$ containing $\mathcal{E}$ and an extension $g : \mathcal{A} \to \mathcal{D}$ of $f_0$ by inclusion and restriction. By axiom $\mathrm{AB5}$ in $\mathrm{Mod}(\mathcal{O}_X)$, every nonempty chain $\mathcal{C} \subseteq \mathcal{P}$ has upper bound $\mathcal{A}_{\sup} = \varinjlim_{(\mathcal{A}, g) \in \mathcal{C}} \mathcal{A} \hookrightarrow \mathcal{B}$ with the induced morphism $g_{\sup} : \mathcal{A}_{\sup} \to \mathcal{D}$, so Zorn's lemma furnishes a maximal element $(\mathcal{A}, g) \in \mathcal{P}$. If the inclusion $p : \mathcal{A} \hookrightarrow \mathcal{B}$ were not an isomorphism, then because $\{\mathcal{O}_{W, \shriek}\}_{W \in \mathrm{Opens}(X)}$ generates $\mathrm{Mod}(\mathcal{O}_X)$ (Lemma~\ref{lem:mod-jshriek}(3)), some morphism $u : \mathcal{O}_{W, \shriek} \to \mathcal{B}$ would fail to factor through $p$. Let $\mathcal{S} = \mathcal{A} \times_{\mathcal{B}} \mathcal{O}_{W, \shriek}$ be the pullback with projections $p_1 : \mathcal{S} \to \mathcal{A}$ and $p_2 : \mathcal{S} \hookrightarrow \mathcal{O}_{W, \shriek}$ (a monomorphism since $p$ is). By hypothesis, $g \circ p_1$ extends across $p_2$ to $h : \mathcal{O}_{W, \shriek} \to \mathcal{D}$; on the pushout $\mathcal{A}' = \mathcal{A} \sqcup_{\mathcal{S}} \mathcal{O}_{W, \shriek}$, the induced morphism $\mathcal{A}' \to \mathcal{B}$ is a monomorphism (with image $\mathcal{A} + \mathrm{im}(u) \subseteq \mathcal{B}$) and $(g, h)$ glues to an extension $g' : \mathcal{A}' \to \mathcal{D}$ of $g$, contradicting maximality of $(\mathcal{A}, g)$. Thus $\mathcal{A} = \mathcal{B}$ and $g$ extends $f_0$.
+\end{proof}
+
+\begin{lemma}[{Injectivity of Noetherian direct sums of closed-point skyscrapers}]\label{lem:dsum-inj}
+Let $A$ be a Noetherian integral domain with $\dim A \le 1$, set $X = \mathrm{Spec}\,A$ and $X_{(0)} := \{\mathfrak{p} \in X : \mathfrak{p} \ne (0)\}$, and let $I_{\mathfrak{p}} \in \mathrm{Mod}(\mathcal{O}_{X, \mathfrak{p}})$ be injective for each $\mathfrak{p} \in X_{(0)}$. Then the Noetherian direct sum $\mathcal{D} = \bigoplus_{\mathfrak{p} \in X_{(0)}} i_{\mathfrak{p}, *}(I_{\mathfrak{p}})$ of Lemma~\ref{lem:noeth-dsum} is injective in $\mathrm{Mod}(\mathcal{O}_X)$.
+\end{lemma}
+
+\begin{proof}
+For every $c \in A \setminus \{0\}$, the set $V_+(c) := \{\mathfrak{p} \in X_{(0)} : c \in \mathfrak{p}\}$ is finite: since $A$ is a domain with $\dim A \le 1$, each $\mathfrak{p} \in V_+(c)$ maps to a minimal prime $\mathfrak{p}/(c)$ of the Noetherian ring $A/(c)$, and $\mathrm{Min}(A/(c))$ is finite. Each summand $i_{\mathfrak{p}, *}(I_{\mathfrak{p}})$ is injective in $\mathrm{Mod}(\mathcal{O}_X)$ by Lemma~\ref{lem:sky-adj}(1).
+
+To check the criterion of Lemma~\ref{lem:sheaf-baer}, fix an open set $W \subseteq X$, a monomorphism $\iota : \mathcal{S} \hookrightarrow \mathcal{O}_{W, \shriek}$, and $f : \mathcal{S} \to \mathcal{D}$. The composite $\theta : \mathcal{S} \xrightarrow{\iota} \mathcal{O}_{W, \shriek} \hookrightarrow \mathcal{O}_X$ is a monomorphism, hence injective on sections over every open subset. If $\mathcal{S}(D(a)) = 0$ for every $a \in A \setminus \{0\}$ with $D(a) \subseteq W$, then $\mathcal{S} = 0$ on stalks (outside $W$ because $(\mathcal{O}_{W, \shriek})_x = 0$, and on $W$ because basic opens $D(a) \subseteq W$ with $a \ne 0$ form a neighborhood basis), so $g = 0$ extends $f$. Otherwise choose $a \in A \setminus \{0\}$ with $D(a) \subseteq W$ and a nonzero section $s \in \mathcal{S}(D(a))$. Then $r := \theta_{D(a)}(s) \in \mathcal{O}_X(D(a)) \cong A_a$ is nonzero, so $r a^k = b$ in $A_a$ for some $k \ge 0$ and $b \in A \setminus \{0\}$. Since $A$ is a domain, $a b \ne 0$, and on $V := D(a b) \subseteq D(a) \subseteq W$ the restriction $r|_V \in \mathcal{O}_X(V)^\times$ is a unit. Put $s_V := s|_V \in \mathcal{S}(V)$ and define the finite set
+\[
+F := \mathrm{supp}\bigl(f_V(s_V)\bigr) \;\cup\; V_+(a b) \;\subseteq\; X_{(0)}.
+\]
+Write $\mathrm{pr}_{\mathfrak{p}} : \mathcal{D} \to i_{\mathfrak{p}, *}(I_{\mathfrak{p}})$ and $\mathrm{in}_{\mathfrak{p}} : i_{\mathfrak{p}, *}(I_{\mathfrak{p}}) \to \mathcal{D}$ for the coordinate projection and inclusion. For every $\mathfrak{p} \in X_{(0)} \setminus F$, one has $\mathfrak{p} \in V$, so $u_r := \mathrm{germ}_{V, \mathfrak{p}}(r|_V) \in \mathcal{O}_{X, \mathfrak{p}}^\times$ is a unit equal to $\theta_{\mathfrak{p}}(\mathrm{germ}_{V, \mathfrak{p}}(s_V))$. For any open $U \ni \mathfrak{p}$ and $t \in \mathcal{S}(U)$, setting $c_t := u_r^{-1}\,\theta_{\mathfrak{p}}(\mathrm{germ}_{U, \mathfrak{p}}(t)) \in \mathcal{O}_{X, \mathfrak{p}}$, injectivity and $\mathcal{O}_{X, \mathfrak{p}}$-linearity of $\theta_{\mathfrak{p}}$ give $\mathrm{germ}_{U, \mathfrak{p}}(t) = c_t \cdot \mathrm{germ}_{V, \mathfrak{p}}(s_V)$, so the $\mathcal{O}_{X, \mathfrak{p}}$-linear adjoint $\mathcal{S}_{\mathfrak{p}} \to I_{\mathfrak{p}}$ of $\mathrm{pr}_{\mathfrak{p}} \circ f$ sends $\mathrm{germ}_{U, \mathfrak{p}}(t)$ to $c_t \cdot (f_V(s_V))_{\mathfrak{p}} = 0$ since $\mathfrak{p} \notin \mathrm{supp}(f_V(s_V))$. Hence $\mathrm{pr}_{\mathfrak{p}} \circ f = 0$ for all $\mathfrak{p} \notin F$, and $f = \sum_{\mathfrak{p} \in F} \mathrm{in}_{\mathfrak{p}} \circ (\mathrm{pr}_{\mathfrak{p}} \circ f)$ is a finite sum. Extending each $\mathrm{pr}_{\mathfrak{p}} \circ f$ ($\mathfrak{p} \in F$) across $\iota$ to $g_{\mathfrak{p}} : \mathcal{O}_{W, \shriek} \to i_{\mathfrak{p}, *}(I_{\mathfrak{p}})$ by injectivity of $i_{\mathfrak{p}, *}(I_{\mathfrak{p}})$ and setting $g := \sum_{\mathfrak{p} \in F} \mathrm{in}_{\mathfrak{p}} \circ g_{\mathfrak{p}}$ yields $g \circ \iota = f$.
+\end{proof}
+
+\begin{proposition}[{Global dimension at most $1$ on $\mathrm{Spec}\,A$ for $\dim A \le 1$}]\label{prop:aff-dim1}
+Let $A$ be a regular ring with $\dim A \le 1$. Then every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A})$ satisfies $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A})}(\mathcal{M}) \le 1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (Integral domain case).} Assume first that $A$ is an integral domain, set $X = \mathrm{Spec}\,A$, let $\eta = (0) \in X$ be the generic point (lying in every nonempty open subset of $X$), and set $X_{(0)} = \{\mathfrak{p} \in X : \mathfrak{p} \ne (0)\}$. Every torsion sheaf $\mathcal{T} \in \mathrm{Mod}(\mathcal{O}_X)$ with $\mathcal{T}_\eta = 0$ is canonically isomorphic via $s \mapsto (\mathrm{germ}_{V, \mathfrak{p}}(s))_{\mathfrak{p} \in X_{(0)}}$ to $\bigoplus_{\mathfrak{p} \in X_{(0)}} i_{\mathfrak{p}, *}(\mathcal{T}_{\mathfrak{p}})$: on any nonempty open $V \subseteq X$, $\mathrm{germ}_{V, \eta}(s) = 0$ yields $c \in A \setminus \{0\}$ with $D(c) \subseteq V$ and $s|_{D(c)} = 0$, confining the nonzero closed-point germs of $s$ to the finite set $V_+(c)$, and distinct elements of $X_{(0)}$ are maximal ideals separating each other by $X \setminus \{\mathfrak{p}\}$.
+
+Given $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$, put $N_\eta := \mathcal{M}_\eta$ and let $u : \mathcal{M} \to i_{\eta, *}(N_\eta)$ be the unit of $(-)_\eta \dashv i_{\eta, *}$. Because $\mathcal{O}_{X, \eta} \cong \mathrm{Frac}(A)$ is a field, $N_\eta$ is injective over $\mathcal{O}_{X, \eta}$ and $i_{\eta, *}(N_\eta)$ is injective in $\mathrm{Mod}(\mathcal{O}_X)$. Since $u_\eta$ is an isomorphism, factoring $u$ into
+\[
+0 \longrightarrow \mathcal{M}_{\mathrm{tor}} \longrightarrow \mathcal{M} \longrightarrow \mathcal{M}_{\mathrm{tf}} \longrightarrow 0, \qquad
+0 \longrightarrow \mathcal{M}_{\mathrm{tf}} \longrightarrow i_{\eta, *}(N_\eta) \longrightarrow \mathcal{Q} \longrightarrow 0,
+\]
+with $\mathcal{M}_{\mathrm{tor}} = \ker u$, $\mathcal{M}_{\mathrm{tf}} = \mathrm{coim}\,u$, and $\mathcal{Q} = \mathrm{coker}\,u$, gives $(\mathcal{M}_{\mathrm{tor}})_\eta = 0$ and $\mathcal{Q}_\eta = 0$.
+
+On the one hand, $\mathcal{Q} \cong \bigoplus_{\mathfrak{p} \in X_{(0)}} i_{\mathfrak{p}, *}(\mathcal{Q}_{\mathfrak{p}})$, and for each $\mathfrak{p} \in X_{(0)}$ the stalk $\mathcal{Q}_{\mathfrak{p}}$ is a quotient of $(i_{\eta, *} N_\eta)_{\mathfrak{p}} \cong N_\eta$ over the regular local ring $\mathcal{O}_{X, \mathfrak{p}} \cong A_{\mathfrak{p}}$ of dimension at most $1$; every nonzero $r = a / t \in A_{\mathfrak{p}}$ ($a \in A \setminus \{0\}$, $t \in A \setminus \mathfrak{p}$) satisfies $r \cdot (t u_a^{-1} n_0) = n_0$ for all $n_0 \in N_\eta$ (where $u_a \in \mathcal{O}_{X, \eta}^\times$ is the image of $a$), so $N_\eta$ and $\mathcal{Q}_{\mathfrak{p}}$ are divisible over $\mathcal{O}_{X, \mathfrak{p}}$, hence injective by Lemma~\ref{lem:dvr-div}. Lemma~\ref{lem:dsum-inj} shows that $\mathcal{Q}$ is injective in $\mathrm{Mod}(\mathcal{O}_X)$, giving $\mathrm{id}_{\mathcal{O}_X}(\mathcal{M}_{\mathrm{tf}}) \le 1$.
+
+On the other hand, for each $\mathfrak{p} \in X_{(0)}$, embedding $(\mathcal{M}_{\mathrm{tor}})_{\mathfrak{p}}$ into an injective $\mathcal{O}_{X, \mathfrak{p}}$-module $J^0_{\mathfrak{p}}$ has cokernel $J^1_{\mathfrak{p}}$ which is also injective since $\mathrm{id}_{\mathcal{O}_{X, \mathfrak{p}}}((\mathcal{M}_{\mathrm{tor}})_{\mathfrak{p}}) \le 1$ by Theorem~\ref{thm:abs-local}(1). The coordinatewise short exact sequence
+\[
+0 \longrightarrow \bigoplus_{\mathfrak{p} \in X_{(0)}} i_{\mathfrak{p}, *}\bigl((\mathcal{M}_{\mathrm{tor}})_{\mathfrak{p}}\bigr) \longrightarrow \bigoplus_{\mathfrak{p} \in X_{(0)}} i_{\mathfrak{p}, *}(J^0_{\mathfrak{p}}) \longrightarrow \bigoplus_{\mathfrak{p} \in X_{(0)}} i_{\mathfrak{p}, *}(J^1_{\mathfrak{p}}) \longrightarrow 0
+\]
+has injective middle and right terms by Lemma~\ref{lem:dsum-inj} and left term isomorphic to $\mathcal{M}_{\mathrm{tor}}$, yielding $\mathrm{id}_{\mathcal{O}_X}(\mathcal{M}_{\mathrm{tor}}) \le 1$. Exactness of $0 \to \mathcal{M}_{\mathrm{tor}} \to \mathcal{M} \to \mathcal{M}_{\mathrm{tf}} \to 0$ therefore gives $\mathrm{id}_{\mathcal{O}_X}(\mathcal{M}) \le 1$.
+
+\emph{Step 2 (General regular ring $A$ with $\dim A \le 1$).} The minimal prime set $\mathrm{Min}(A)$ is finite. Every localization $A_{\mathfrak{q}}$ ($\mathfrak{q} \in \mathrm{Spec}\,A$) is a regular local domain (Theorem~\ref{thm:reg-dom}), so every prime of $A$ contains a unique minimal prime and $A$ is reduced. For each $\mathfrak{p} \in \mathrm{Min}(A)$, putting $J_{\mathfrak{p}} = \bigcap_{\mathfrak{p}' \in \mathrm{Min}(A) \setminus \{\mathfrak{p}\}} \mathfrak{p}'$, no maximal ideal contains both $\mathfrak{p}$ and $J_{\mathfrak{p}}$, so $1 = a_{\mathfrak{p}} + e_{\mathfrak{p}}$ with $a_{\mathfrak{p}} \in \mathfrak{p}$ and $e_{\mathfrak{p}} \in J_{\mathfrak{p}}$; every $y \in \mathfrak{p}$ satisfies $e_{\mathfrak{p}} y \in \bigcap_{\mathfrak{p}' \in \mathrm{Min}(A)} \mathfrak{p}' = 0$. Hence $D(e_{\mathfrak{p}}) = V(\mathfrak{p})$ is clopen with coordinate ring $A_{e_{\mathfrak{p}}} \cong A/\mathfrak{p}$ a regular Noetherian domain of dimension at most $1$, and $\mathrm{Spec}\,A = \bigcup_{\mathfrak{p} \in \mathrm{Min}(A)} D(e_{\mathfrak{p}})$ is a finite affine open cover; Step~1 and Lemma~\ref{lem:cover-desc} yield $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,A})}(\mathcal{M}) \le 1$.
+\end{proof}
+
+In Theorem~\ref{thm:sharp}(2), the upper bound for $\dim X \le 1$ is recorded in \leandecl{injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak le\string_\allowbreak one\string_\allowbreak of\string_\allowbreak krull\allowbreak Dim\string_\allowbreak le\string_\allowbreak one}{7361} and the equality $D(X) = 1$ for $\dim X = 1$ in \leandecl{global\allowbreak Injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak eq\string_\allowbreak one\string_\allowbreak of\string_\allowbreak krull\allowbreak Dim\string_\allowbreak one}{7385}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(2)]
+Cover $X$ by finitely many affine open subschemes $U_k \cong \mathrm{Spec}\,A_k$; each $A_k$ is a regular ring with $\dim A_k \le \dim X \le 1$, so Proposition~\ref{prop:aff-dim1} gives $\mathrm{id}_{\mathcal{O}_{U_k}}(\mathcal{M}|_{U_k}) \le 1$ and Lemma~\ref{lem:cover-desc} gives $\mathrm{id}_{\mathcal{O}_X}(\mathcal{M}) \le 1$. When $\dim X = 1$, combining $D(X) \le 1$ with $D(X) \ge 1$ from Theorem~\ref{thm:main-2d}(2) yields $D(X) = 1$.
+\end{proof}
+
+\subsection{Punctured-spectrum reduction, local $2d - 1$ bound, and exact $D(\mathrm{Spec}\,R) = 2$}\label{subsec:local-2d-1}
+
+On the spectrum $X = \mathrm{Spec}\,R$ of a local ring $(R, \mathfrak{m})$, the unique closed point $\mathfrak{m}$ has $X$ as its sole open neighborhood. Consequently $\Gamma(X, -) : \mathrm{Mod}(\mathcal{O}_X) \to \mathrm{Mod}(R)$ is exact, annihilating all higher cohomology of every quasi-coherent sheaf simultaneously.
+
+\begin{proposition}[{Punctured-spectrum reduction over a regular local ring}]\label{prop:punctured}
+Let $(R, \mathfrak{m})$ be a regular local ring with $\dim R \le d$ and $d \ge 1$, put $X = \mathrm{Spec}\,R$, and let $D_0 \in \mathbb{N}$ satisfy $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_U)}(\mathcal{N}) \le D_0$ for every open subscheme $U \subseteq X$ with $\dim U \le d - 1$ and every $\mathcal{N} \in \mathrm{Mod}(\mathcal{O}_U)$. Then every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ satisfies
+\begin{equation}\label{eq:punctured}
+\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le \max(d, D_0 + 1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First, $\mathrm{Ext}^q_{\mathcal{O}_X}(\mathcal{O}_X, \mathcal{E}) = 0$ for every $\mathcal{E} \in \mathrm{Mod}(\mathcal{O}_X)$ and $q \ge 1$: in any short exact sequence $0 \to \mathcal{E} \to \mathcal{J} \to \mathcal{Q} \to 0$ with $\mathcal{J}$ injective, surjectivity of $\mathcal{J}_{\mathfrak{m}} \to \mathcal{Q}_{\mathfrak{m}}$ lifts $\mathrm{germ}_{X, \mathfrak{m}}(s)$ ($s \in \mathcal{Q}(X)$) to $\mathrm{germ}_{V, \mathfrak{m}}(t)$, and $V = X$ because every basic open $D(f)$ containing $\mathfrak{m}$ has $f \in R^\times$; equality of germs at $\mathfrak{m}$ likewise holds on the sole neighborhood $X$, so $\mathcal{J}(X) \to \mathcal{Q}(X)$ is surjective, giving $\mathrm{Ext}^1_{\mathcal{O}_X}(\mathcal{O}_X, \mathcal{E}) = 0$ and the general case by dimension shifting.
+
+Second, induction on $k \ge 0$ along a projective resolution in $\mathrm{Mod}(R)$ (as in Lemma~\ref{lem:trunc-qcoh}, using exactness and coproduct preservation of $\widetilde{(-)}$) shows that every $R$-module $K$ with $\mathrm{pd}_R(K) \le k$ satisfies $\mathrm{Ext}^q_{\mathcal{O}_X}(\widetilde{K}, \mathcal{M}) = 0$ for all $q \ge k + 1$.
+
+Third, for every $\mathfrak{p} \in X$, the open complement $U_{\mathfrak{p}} = X \setminus V(\mathfrak{p})$ omits $\mathfrak{m}$ (since $\mathfrak{p} \subseteq \mathfrak{m}$) and hence has $\dim U_{\mathfrak{p}} \le d - 1$: any strict chain $Y_0 \subsetneq \dots \subsetneq Y_\ell$ of irreducible closed subsets of $U_{\mathfrak{p}}$ produces the strict chain $\{\mathfrak{m}\} \subsetneq \overline{Y_0} \subsetneq \dots \subsetneq \overline{Y_\ell}$ in $X$ (as every open neighborhood of $\mathfrak{m}$ is $X$ and therefore meets $Y_0$, while $\mathfrak{m} \notin U_{\mathfrak{p}}$ prevents $\overline{Y_0} = \{\mathfrak{m}\}$), so $\ell + 1 \le \dim X \le d$.
+
+Now apply Lemma~\ref{lem:codim-dev}(2) with $n = \max(d, D_0 + 1)$. For $\mathfrak{p} \in X$, $N \in \mathrm{Mod}(\mathcal{O}_{X, \mathfrak{p}})$, and $q = q_0 + 1 \ge n + 1$ (so $q_0 + 1 \ge d + 1$ and $q_0 \ge D_0 + 1$), put $N_R = \Gamma(X, i_{\mathfrak{p}, *}(N))$. Theorem~\ref{thm:abs-local}(1) gives $\mathrm{pd}_R(N_R) \le d$, and applying $\mathrm{Ext}^*_{\mathcal{O}_X}(-, \mathcal{M})$ to $0 \to j_{U_{\mathfrak{p}}, \shriek}((\widetilde{N_R})|_{U_{\mathfrak{p}}}) \to \widetilde{N_R} \to \mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_R}) \to 0$ yields
+\[
+\mathrm{Ext}^{q_0}_{\mathcal{O}_X}\bigl(j_{U_{\mathfrak{p}}, \shriek}((\widetilde{N_R})|_{U_{\mathfrak{p}}}), \mathcal{M}\bigr) \longrightarrow \mathrm{Ext}^{q_0 + 1}_{\mathcal{O}_X}\bigl(\mathcal{C}_{V(\mathfrak{p})}(\widetilde{N_R}), \mathcal{M}\bigr) \longrightarrow \mathrm{Ext}^{q_0 + 1}_{\mathcal{O}_X}(\widetilde{N_R}, \mathcal{M}).
+\]
+The right term vanishes since $\mathrm{pd}_R(N_R) \le d$ and $q_0 + 1 \ge d + 1$; by Lemma~\ref{lem:mod-jshriek}(1), the left term is isomorphic to $\mathrm{Ext}^{q_0}_{\mathcal{O}_{U_{\mathfrak{p}}}}((\widetilde{N_R})|_{U_{\mathfrak{p}}}, \mathcal{M}|_{U_{\mathfrak{p}}})$ and vanishes because $\dim U_{\mathfrak{p}} \le d - 1$ and $q_0 \ge D_0 + 1$. Lemma~\ref{lem:sky-qcoh} then gives $\mathrm{Ext}^q_{\mathcal{O}_X}(i_{\mathfrak{p}, *}(N), \mathcal{M}) = 0$.
+\end{proof}
+
+Clause~(3) of Theorem~\ref{thm:sharp} is recorded in \leandecl{regu\allowbreak lar\allowbreak Local\string_\allowbreak spec\string_\allowbreak injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak le}{7527}, and the dimension-two equality of Clause~(4) is recorded in \leandecl{regu\allowbreak lar\allowbreak Local\string_\allowbreak spec\string_\allowbreak global\allowbreak Injec\allowbreak tive\allowbreak Dimen\allowbreak sion\string_\allowbreak eq\string_\allowbreak two}{7542}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(3) and~(4)]
+By Corollary~\ref{cor:serre-loc}, $R$ is a regular ring, so $X = \mathrm{Spec}\,R$ and all open subschemes $U \subseteq X$ are regular Noetherian. For (3), Theorem~\ref{thm:main-2d}(1) allows $D_0 = 2(d - 1)$ in Proposition~\ref{prop:punctured}, yielding $\mathrm{id}_{\mathcal{O}_X}(\mathcal{M}) \le \max(d, 2d - 1) = 2d - 1$ for $d \ge 1$. For (4), when $\dim R = 2$, Theorem~\ref{thm:sharp}(2) allows $d = 2$ and $D_0 = 1$ in Proposition~\ref{prop:punctured}, giving $\mathrm{id}_{\mathcal{O}_X}(\mathcal{M}) \le \max(2, 2) = 2$ and hence $D(\mathrm{Spec}\,R) \le 2$; Theorem~\ref{thm:main-2d}(2) gives $D(\mathrm{Spec}\,R) \ge 2$, so $D(\mathrm{Spec}\,R) = 2$.
+\end{proof}
+
+\subsection{Strict separation between $\mathrm{Mod}(\mathcal{O}_{\mathrm{Spec}\,\mathbb{Z}})$ and $\mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)$}\label{subsec:specZ}
+
+\begin{proposition}[{Global injective dimension of $\mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)$}]\label{prop:ab-specZ}
+Let $X = |\mathrm{Spec}\,\mathbb{Z}|$ denote the underlying Zariski topological space of $\mathrm{Spec}\,\mathbb{Z}$.
+\begin{enumerate}
+\item Every abelian sheaf $\mathcal{F} \in \mathrm{Ab}(X)$ satisfies $\mathrm{id}_{\mathrm{Ab}(X)}(\mathcal{F}) \le 2$.
+\item For the open subset $U_6 = D(6) = X \setminus \{(2), (3)\}$, the extension-by-zero sheaf $\mathcal{F}_6 = j_{U_6, \shriek}(\mathbb{Z}_{U_6}) \in \mathrm{Ab}(X)$ satisfies $\mathrm{id}_{\mathrm{Ab}(X)}(\mathcal{F}_6) = 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\mathbb{Z}$ is a principal ideal domain that is not a field, $\mathbb{Z}$ is a regular ring with $\dim \mathbb{Z} = \dim X = 1$, and $X$ is irreducible and Noetherian with generic point $\eta = (0)$ and closed points $(p)$ indexed by rational primes $p$.
+
+(1) Fix $\mathcal{F} \in \mathrm{Ab}(X)$ and write $i^{\mathrm{Ab}}_{x, *}(B) \in \mathrm{Ab}(X)$ ($x \in X$, $B \in \mathrm{Ab}$) for the abelian skyscraper sheaf $V \mapsto \prod_{h : x \in V} B$. Whenever $x \in X$ satisfies $\mathrm{Ext}^r_{\mathrm{Ab}(X)}(i^{\mathrm{Ab}}_{x, *}(\mathbb{Z}), \mathcal{F}) = 0$ for all $r \ge 2$, the stalkwise isomorphism $\bigoplus_{\alpha \in I} i^{\mathrm{Ab}}_{x, *}(\mathbb{Z}) \xrightarrow{\sim} i^{\mathrm{Ab}}_{x, *}(\mathbb{Z}^{(I)})$ (at points $y$ whose every neighborhood contains $x$, both stalks are $\mathbb{Z}^{(I)}$; otherwise both are $0$) gives $\mathrm{Ext}^r_{\mathrm{Ab}(X)}(i^{\mathrm{Ab}}_{x, *}(\mathbb{Z}^{(I)}), \mathcal{F}) = 0$ for all $r \ge 2$; presenting any $B \in \mathrm{Ab}$ as $0 \to K \to \mathbb{Z}^{(B)} \to B \to 0$ with $K$ free (hence projective) over $\mathbb{Z}$ and applying the exact functor $i^{\mathrm{Ab}}_{x, *}$ yields $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(i^{\mathrm{Ab}}_{x, *}(B), \mathcal{F}) = 0$ for all $q \ge 3$. The base hypothesis holds for every closed point $x = (p)$ via $\mathcal{C}_{\{x\}}(\mathbb{Z}_X) \xrightarrow{\sim} i^{\mathrm{Ab}}_{x, *}(\mathbb{Z})$ and Theorem~\ref{thm:grothendieck}(1), and holds for $x = \eta = (0)$ via $\mathbb{Z}_X \xrightarrow{\sim} i^{\mathrm{Ab}}_{\eta, *}(\mathbb{Z})$ (since $\eta$ lies in every nonempty open subset of $X$) and Theorem~\ref{thm:grothendieck}(1) with $Z = X$. Every $\mathcal{T} \in \mathrm{Ab}(X)$ with $\mathcal{T}_\eta = 0$ satisfies $\mathcal{T} \cong \bigoplus_p i^{\mathrm{Ab}}_{(p), *}(\mathcal{T}_{(p)})$ (each section over $V \ne \emptyset$ vanishes on some $D(c) \subseteq V$ with $c \in \mathbb{Z} \setminus \{0\}$, hence outside finitely many primes $p \mid c$), giving $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{T}, \mathcal{F}) = 0$ for all $q \ge 3$. Finally, for arbitrary $\mathcal{H} \in \mathrm{Ab}(X)$, the unit $u : \mathcal{H} \to i^{\mathrm{Ab}}_{\eta, *}(\mathcal{H}_\eta)$ is an isomorphism at $\eta$, so $\ker u$ and $\mathrm{coker}\,u$ vanish at $\eta$, and the exact sequences $0 \to \mathrm{coim}\,u \to i^{\mathrm{Ab}}_{\eta, *}(\mathcal{H}_\eta) \to \mathrm{coker}\,u \to 0$ and $0 \to \ker u \to \mathcal{H} \to \mathrm{coim}\,u \to 0$ force $\mathrm{Ext}^q_{\mathrm{Ab}(X)}(\mathcal{H}, \mathcal{F}) = 0$ for all $q \ge 3$.
+
+(2) By (1), $\mathrm{id}_{\mathrm{Ab}(X)}(\mathcal{F}_6) \le 2$; suppose for contradiction that $\mathrm{id}_{\mathrm{Ab}(X)}(\mathcal{F}_6) \le 1$. Consider
+\[
+0 \longrightarrow \mathcal{F}_6 \longrightarrow \mathbb{Z}_X \xrightarrow{\;\pi\;} \mathcal{Q}_6 \longrightarrow 0,
+\]
+where $\mathcal{Q}_6 = \mathcal{C}_{\{(2), (3)\}}(\mathbb{Z}_X)$. Since $(2), (3) \notin U_6$, the stalk maps $\pi_{(2)}$ and $\pi_{(3)}$ are isomorphisms, yielding a homomorphism
+\[
+\delta : \mathrm{Hom}_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{Q}_6) \longrightarrow \mathbb{Z}, \qquad
+\delta(\alpha) := \mathrm{val}_{(2)}(\alpha_X(1)) - \mathrm{val}_{(3)}(\alpha_X(1)),
+\]
+where $\mathrm{val}_{(p)} : (\mathcal{Q}_6)_{(p)} \xrightarrow{\pi_{(p)}^{-1}} (\mathbb{Z}_X)_{(p)} \xrightarrow{\sim} \mathbb{Z}$. For every $\beta : \mathbb{Z}_X \to \mathbb{Z}_X$, the section $\beta_X(1) \in \mathbb{Z}_X(X)$ shares its stalk value at $(2)$ and $(3)$ with the generic point $(0)$, so $\delta(\pi \circ \beta) = 0$. On the other hand, $V_2 = D(3)$ and $V_3 = D(2)$ cover $X$ with $(2) \in V_2$, $(3) \in V_3$, and $V_2 \cap V_3 = U_6$, where $\mathcal{Q}_6|_{U_6} = 0$; gluing $\pi_X(1)|_{V_2}$ with $0 \in \mathcal{Q}_6(V_3)$ yields $\alpha_0 : \mathbb{Z}_X \to \mathcal{Q}_6$ with $\delta(\alpha_0) = 1 - 0 = 1$. Since $X$ is irreducible, $\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathbb{Z}_X) = 0$ by Lemma~\ref{lem:irred-dev}(1), giving $\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{F}_6) \cong \mathrm{coker}(\pi_*)$. Applying $\mathrm{Ext}^*_{\mathrm{Ab}(X)}(-, \mathcal{F}_6)$ to $0 \to \mathbb{Z}_X \xrightarrow{2} \mathbb{Z}_X \to (\mathbb{Z}/2\mathbb{Z})_X \to 0$ gives
+\[
+\mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{F}_6) \xrightarrow{\;\cdot 2\;} \mathrm{Ext}^1_{\mathrm{Ab}(X)}(\mathbb{Z}_X, \mathcal{F}_6) \longrightarrow \mathrm{Ext}^2_{\mathrm{Ab}(X)}\bigl((\mathbb{Z}/2\mathbb{Z})_X, \mathcal{F}_6\bigr) = 0
+\]
+from $\mathrm{id}_{\mathrm{Ab}(X)}(\mathcal{F}_6) \le 1$, so $\alpha_0 - 2\gamma = \pi \circ \beta$ for some $\gamma : \mathbb{Z}_X \to \mathcal{Q}_6$ and $\beta : \mathbb{Z}_X \to \mathbb{Z}_X$. Applying $\delta$ yields $1 - 2\,\delta(\gamma) = 0$ in $\mathbb{Z}$, a contradiction. Hence $\mathrm{id}_{\mathrm{Ab}(X)}(\mathcal{F}_6) = 2$.
+\end{proof}
+
+Clause~(5) of Theorem~\ref{thm:sharp} is recorded in the declaration \leandecl{spec\allowbreak Int\string_\allowbreak module\string_\allowbreak vs\string_\allowbreak abelian\string_\allowbreak global\allowbreak Injec\allowbreak tive\allowbreak Dimen\allowbreak sion}{8357}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}(5)]
+Since $\mathrm{Spec}\,\mathbb{Z}$ is regular Noetherian of Krull dimension $1$, Theorem~\ref{thm:sharp}(2) yields $D(\mathrm{Spec}\,\mathbb{Z}) = 1$, whereas Proposition~\ref{prop:ab-specZ}(1)--(2) yields $\sup_{\mathcal{F} \in \mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)} \mathrm{id}_{\mathrm{Ab}(|\mathrm{Spec}\,\mathbb{Z}|)}(\mathcal{F}) = 2$.
+\end{proof}
+
+\begin{remark}[{Examples and open boundary regimes for $D(X)$}]\label{rem:boundary}
+Theorem~\ref{thm:sharp} gives $D(X) = 1$ for $X = \mathrm{Spec}\,\mathbb{Z}$, for $X = \mathrm{Spec}\,\mathcal{O}_K$ over every number field $K$, and for every smooth affine or projective curve of arbitrary genus over any field $k$, and gives $D(\mathrm{Spec}\,R) = 2$ for every two-dimensional regular local ring $R$ (including $k[x, y]_{(x, y)}$, $k[[x, y]]$, $\mathbb{Z}[x]_{(p, x)}$, and $\mathbb{Z}_p[[x]]$). In dimension $d = 3$, Proposition~\ref{prop:punctured} sharpens Theorem~\ref{thm:main-2d}(1) on $\mathrm{Spec}\,R$ from $6$ to $5$ (and improves further to $4$ whenever every punctured open subscheme $U \subseteq \mathrm{Spec}\,R$ satisfies $D(U) \le 3$). Determining the exact value of $D(X)$ within $[d, 2d]$ for non-local regular Noetherian schemes of dimension $d \ge 2$ (beginning with $\mathbb{A}^2_k$, $\mathbb{P}^2_k$, and $\mathrm{Spec}\,\mathbb{Z}[x]$, where $D(X) \in \{2, 3, 4\}$) and within $[d, 2d - 1]$ for spectra of regular local rings of dimension $d \ge 3$ remains open.
+\end{remark}
+
+\section{Finite Flat Resolutions and Homological Characterization of Regularity}\label{sec:flat}
+
+\subsection{Character-module duality and proof of Theorem~\ref{thm:flat}}\label{subsec:lambek}
+
+Stalkwise flatness and bounded flat resolutions on $\mathrm{Mod}(\mathcal{O}_X)$ correspond to \leandecl{Is\allowbreak Flat\allowbreak Module}{8393} and \leandecl{Has\allowbreak Flat\allowbreak Reso\allowbreak lution\allowbreak LE}{8399}. For any commutative ring $R$ and any $R$-module $M$, the \emph{Pontryagin--Lambek character module} of $M$ is
+\begin{equation}\label{eq:char-mod}
+M^\star := \mathrm{Hom}_{\mathbb{Z}}(M, \mathbb{Q}/\mathbb{Z}),
+\end{equation}
+equipped with the contragredient $R$-module structure $(r \cdot \chi)(m) = \chi(r m)$. Since $\mathbb{Q}/\mathbb{Z}$ is a divisible abelian group (hence injective over $\mathbb{Z}$) and admits an injection from every nonzero cyclic group, $(-)^\star : \mathrm{Mod}(R)^{\mathrm{op}} \to \mathrm{Mod}(R)$ is exact and faithful. By Lambek's criterion \cite{Lam64} (from the adjunction $\mathrm{Hom}_R(B, M^\star) \cong \mathrm{Hom}_{\mathbb{Z}}(B \otimes_R M, \mathbb{Q}/\mathbb{Z})$ and cogenerator faithfulness of $\mathbb{Q}/\mathbb{Z}$), an $R$-module $M$ is flat if and only if $M^\star$ is injective in $\mathrm{Mod}(R)$, equivalently $\mathrm{id}_R(M^\star) \le 0$.
+
+\begin{lemma}[{Dimension shifting via character modules and flat covers in $\mathrm{Mod}(\mathcal{O}_X)$}]\label{lem:char-shift}
+The following statements hold.
+\begin{enumerate}
+\item For any commutative ring $R$, any short exact sequence $0 \to K \to F \to M \to 0$ of $R$-modules with $F$ flat, and any integer $n \ge 0$, one has $\mathrm{id}_R(K^\star) \le n$ if and only if $\mathrm{id}_R(M^\star) \le n + 1$.
+\item For every scheme $X$, every open subset $U \subseteq X$, and every family $(\mathcal{F}_\alpha)_{\alpha \in I}$ of flat $\mathcal{O}_X$-modules, both $\mathcal{O}_{U, \shriek} = j_{U, \shriek}(\mathcal{O}_U)$ and $\bigoplus_{\alpha \in I} \mathcal{F}_\alpha$ are flat in $\mathrm{Mod}(\mathcal{O}_X)$. Consequently, every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ fits into a short exact sequence $0 \to \mathcal{K} \to \mathcal{P} \to \mathcal{M} \to 0$ in $\mathrm{Mod}(\mathcal{O}_X)$ with $\mathcal{P}$ flat.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Exactness of $(-)^\star$ produces the short exact sequence $0 \to M^\star \to F^\star \to K^\star \to 0$ in $\mathrm{Mod}(R)$, where $F^\star$ is injective by Lambek's criterion since $F$ is flat; cosyzygy dimension shifting gives $\mathrm{id}_R(K^\star) \le n$ if and only if $\mathrm{id}_R(M^\star) \le n + 1$.
+
+(2) The stalk $(\mathcal{O}_{U, \shriek})_x$ is $\mathcal{O}_{X, x}$ for $x \in U$ and $0$ for $x \notin U$, both flat over $\mathcal{O}_{X, x}$. Since $(-)_x$ is a left adjoint (Lemma~\ref{lem:sky-adj}(1)), $(\bigoplus_\alpha \mathcal{F}_\alpha)_x \cong \bigoplus_\alpha (\mathcal{F}_\alpha)_x$ is flat as a direct sum of flat $\mathcal{O}_{X, x}$-modules. For any $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$, put $I = \bigsqcup_{U \in \mathrm{Opens}(X)} \mathcal{M}(U)$ and $\mathcal{P} = \bigoplus_{(U, s) \in I} \mathcal{O}_{U, \shriek}$; the coproduct morphism $\pi : \mathcal{P} \to \mathcal{M}$ determined on the summand $(U, s)$ by $s \in \mathcal{M}(U) \cong \mathrm{Hom}_{\mathcal{O}_X}(\mathcal{O}_{U, \shriek}, \mathcal{M})$ is surjective on every stalk, giving the short exact sequence $0 \to \ker\pi \to \mathcal{P} \xrightarrow{\pi} \mathcal{M} \to 0$ with $\mathcal{P}$ flat.
+\end{proof}
+
+Theorem~\ref{thm:flat}(1) is recorded in \leandecl{has\allowbreak Flat\allowbreak Reso\allowbreak lution\allowbreak LE\string_\allowbreak of\string_\allowbreak stalk\string_\allowbreak krull\allowbreak Dim\string_\allowbreak le}{8516}; in Theorem~\ref{thm:flat}(2), the explicit bound $\dim X \le d$ is recorded in \leandecl{has\allowbreak Flat\allowbreak Reso\allowbreak lution\allowbreak LE\string_\allowbreak of\string_\allowbreak krull\allowbreak Dim\string_\allowbreak le}{8533} and the finite-dimensional bound is recorded in \leandecl{math\allowbreak over\allowbreak flow\string_\allowbreak 112786\string_\allowbreak flat\string_\allowbreak reso\allowbreak lution}{8558}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+(1) An induction on $k \ge 0$ shows that every $\mathcal{E} \in \mathrm{Mod}(\mathcal{O}_X)$ satisfying $\mathrm{id}_{\mathcal{O}_{X, x}}((\mathcal{E}_x)^\star) \le k$ for all $x \in X$ admits a flat resolution of length at most $k$ in $\mathrm{Mod}(\mathcal{O}_X)$: for $k = 0$, each $(\mathcal{E}_x)^\star$ is injective, so each $\mathcal{E}_x$ is flat by Lambek's criterion and $\mathcal{E}$ is flat; for $k = m + 1$, choosing $0 \to \mathcal{K} \to \mathcal{P} \to \mathcal{E} \to 0$ with $\mathcal{P}$ flat by Lemma~\ref{lem:char-shift}(2) yields a short exact sequence $0 \to \mathcal{K}_x \to \mathcal{P}_x \to \mathcal{E}_x \to 0$ with $\mathcal{P}_x$ flat at every $x \in X$, so Lemma~\ref{lem:char-shift}(1) gives $\mathrm{id}_{\mathcal{O}_{X, x}}((\mathcal{K}_x)^\star) \le m$ and the induction hypothesis gives a flat resolution of $\mathcal{K}$ of length at most $m$. For any $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$ and $x \in X$, regularity and $\dim \mathcal{O}_{X, x} \le d$ yield $\mathrm{id}_{\mathcal{O}_{X, x}}((\mathcal{M}_x)^\star) \le d$ by Theorem~\ref{thm:abs-local}(1), so $k = d$ gives a flat resolution of $\mathcal{M}$ of length at most $d$ (whose terms above the $d$-th flat syzygy are coproducts of open extensions by zero $\mathcal{O}_{U, \shriek}$).
+
+(2) If $X$ is regular Noetherian with $\dim X \le d$, then every $x \in X$ lies in an affine open subscheme $U \cong \mathrm{Spec}\,A$ as some prime $\mathfrak{p}$, so $\dim \mathcal{O}_{X, x} = \dim A_{\mathfrak{p}} = \mathrm{ht}(\mathfrak{p}) \le \dim U \le \dim X \le d$ and (1) applies. If $\dim X \ne +\infty$, picking $d \in \mathbb{N}$ with $\dim X \le d$ yields a finite flat resolution for every $\mathcal{M} \in \mathrm{Mod}(\mathcal{O}_X)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:tfae}}\label{subsec:pf-tfae}
+
+\begin{lemma}[{Character-module descent from flat to projective resolutions over Noetherian local rings}]\label{lem:char-desc}
+Let $(R, \mathfrak{m}, k)$ be a Noetherian local ring and $n \ge 0$ an integer.
+\begin{enumerate}
+\item If an $R$-module $M$ admits a flat resolution of length at most $n$ in $\mathrm{Mod}(R)$, then $\mathrm{id}_R(M^\star) \le n$.
+\item If $M$ is finitely generated and $\mathrm{id}_R(M^\star) \le n$, then $\mathrm{pd}_R(M) \le n$.
+\item Consequently, if the residue field $k = R/\mathfrak{m}$ admits a flat resolution of length at most $n$, then $R$ is a regular local ring.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows by induction on $n$: for $n = 0$, $M$ is flat so $M^\star$ is injective by Lambek's criterion; for $n = m + 1$, a short exact sequence $0 \to K \to F \to M' \to 0$ with $M' \cong M$, $F$ flat, and $\mathrm{id}_R(K^\star) \le m$ gives $\mathrm{id}_R(M^\star) = \mathrm{id}_R((M')^\star) \le m + 1$ by Lemma~\ref{lem:char-shift}(1).
+
+Part~(2) also follows by induction on $n$. For $n = 0$, injectivity of $M^\star$ implies that $M$ is flat; forming a minimal presentation $0 \to K \to R^r \to M \to 0$ with $r = \dim_k(M/\mathfrak{m}M)$ and $K \subseteq \mathfrak{m}R^r$ finitely generated, flatness of $M$ yields $\mathrm{Tor}^R_1(M, k) = 0$, so exactness of $0 \to K \otimes_R k \to k^r \xrightarrow{\sim} M \otimes_R k \to 0$ forces $K/\mathfrak{m}K = 0$, hence $K = 0$ by Nakayama's lemma and $M \cong R^r$ is free ($\mathrm{pd}_R(M) \le 0$). For $n = m + 1$, a finite free presentation $0 \to K \to R^r \to M \to 0$ has $K$ finitely generated and $R^r$ flat, so Lemma~\ref{lem:char-shift}(1) gives $\mathrm{id}_R(K^\star) \le m$, induction gives $\mathrm{pd}_R(K) \le m$, and dimension shifting gives $\mathrm{pd}_R(M) \le m + 1$.
+
+For (3), since $k$ is finitely generated, (1) and (2) yield $\mathrm{pd}_R(k) \le n < +\infty$, and Theorem~\ref{thm:serre-crit} implies that $R$ is regular local.
+\end{proof}
+
+Theorem~\ref{thm:tfae} corresponds to \leandecl{is\allowbreak Regular\allowbreak Scheme\string_\allowbreak iff\string_\allowbreak homological}{8621}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tfae}]
+Choose $d \in \mathbb{N}$ with $\dim X \le d$. For (1) $\Rightarrow$ (3) $\Rightarrow$ (2), regularity of $X$ implies $\mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(\mathcal{M}) \le 2d$ for all $\mathcal{M}$ by Theorem~\ref{thm:main-2d}(1) (taking $n = 2d$), and (3) implies (2) immediately. For (2) $\Rightarrow$ (1), for any $x \in X$ with residue field $k(x)$, applying (2) to $i_{x, *}(k(x))$ and invoking Theorem~\ref{thm:sky-id} yields $\mathrm{id}_{\mathcal{O}_{X, x}}(k(x)) = \mathrm{id}_{\mathrm{Mod}(\mathcal{O}_X)}(i_{x, *}(k(x))) \ne +\infty$, so $\mathcal{O}_{X, x}$ is regular local by Theorem~\ref{thm:serre-crit}. For (1) $\Rightarrow$ (5) $\Rightarrow$ (4), Theorem~\ref{thm:flat}(2) gives flat resolutions of length at most $d$ for all $\mathcal{M}$ (taking $n = d$), and (5) implies (4) immediately. Finally, for (4) $\Rightarrow$ (1), given $x \in X$, applying (4) to $i_{x, *}(k(x))$ gives a flat resolution of length at most $n$ in $\mathrm{Mod}(\mathcal{O}_X)$ for some $n \in \mathbb{N}$; since $(-)_x$ is exact, preserves flatness, and satisfies $(i_{x, *}(k(x)))_x \cong k(x)$ (Lemma~\ref{lem:sky-adj}(1)), taking stalks at $x$ yields a flat resolution of $k(x)$ of length at most $n$ in $\mathrm{Mod}(\mathcal{O}_{X, x})$, so $\mathcal{O}_{X, x}$ is regular local by Lemma~\ref{lem:char-desc}(3).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between results and declarations in \texttt{Mathoverflow112786.lean}.}\label{tab:decls}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Statement & Declaration (\texttt{Mathoverflow112786.*}) & Line \\
+\midrule
+Theorem~\ref{thm:reg-dom} & \texttt{regularLocal\string_isDomain} & 495 \\
+Theorem~\ref{thm:abs-local}(1) & \texttt{regularLocal\string_injectiveDimension\string_le} & 828 \\
+Theorem~\ref{thm:abs-local}(1) & \texttt{regularLocal\string_projectiveDimension\string_le} & 836 \\
+Theorem~\ref{thm:abs-local}(2) & \texttt{regularLocal\string_residueField\string_projectiveDimension\string_eq} & 910 \\
+Theorem~\ref{thm:abs-local}(2) & \texttt{regularLocal\string_residueField\string_injectiveDimension\string_eq} & 1156 \\
+Theorem~\ref{thm:serre-crit} & \texttt{isRegularLocalRing\string_iff\string_residueField\string_homological} & 1556 \\
+Corollary~\ref{cor:serre-loc} & \texttt{regularLocal\string_isRegularRing} & 1583 \\
+Corollary~\ref{cor:abs-global} & \texttt{regularRing\string_injectiveDimension\string_le} & 1640 \\
+Corollary~\ref{cor:abs-global} & \texttt{regularRing\string_projectiveDimension\string_le} & 1659 \\
+Theorem~\ref{thm:grothendieck}(2) & \texttt{grothendieck\string_sheafCohomology\string_vanishing} & 4206 \\
+Theorem~\ref{thm:grothendieck}(3) & \texttt{grothendieck\string_flasque\string_resolution} & 4275 \\
+Theorem~\ref{thm:sky-id} & \texttt{skyscraperModule\string_injectiveDimension\string_eq} & 4737 \\
+Theorem~\ref{thm:main-2d}(1) & \texttt{injectiveDimension\string_le\string_two\string_mul\string_krullDim} & 6384 \\
+Theorem~\ref{thm:main-2d}(2) & \texttt{globalInjectiveDimension\string_bounds} & 6506 \\
+Theorem~\ref{thm:main-2d}(3) & \texttt{mathoverflow\string_112786} & 6523 \\
+Theorem~\ref{thm:sharp}(1) & \texttt{globalInjectiveDimension\string_eq\string_zero\string_of\string_krullDim\string_zero} & 6542 \\
+Theorem~\ref{thm:sharp}(2) & \texttt{injectiveDimension\string_le\string_one\string_of\string_krullDim\string_le\string_one} & 7361 \\
+Theorem~\ref{thm:sharp}(2) & \texttt{globalInjectiveDimension\string_eq\string_one\string_of\string_krullDim\string_one} & 7385 \\
+Theorem~\ref{thm:sharp}(3) & \texttt{regularLocal\string_spec\string_injectiveDimension\string_le} & 7527 \\
+Theorem~\ref{thm:sharp}(4) & \texttt{regularLocal\string_spec\string_globalInjectiveDimension\string_eq\string_two} & 7542 \\
+Theorem~\ref{thm:sharp}(5) & \texttt{specInt\string_module\string_vs\string_abelian\string_globalInjectiveDimension} & 8357 \\
+Theorem~\ref{thm:flat}(1) & \texttt{hasFlatResolutionLE\string_of\string_stalk\string_krullDim\string_le} & 8516 \\
+Theorem~\ref{thm:flat}(2) & \texttt{hasFlatResolutionLE\string_of\string_krullDim\string_le} & 8533 \\
+Theorem~\ref{thm:flat}(2) & \texttt{mathoverflow\string_112786\string_flat\string_resolution} & 8558 \\
+Theorem~\ref{thm:tfae} & \texttt{isRegularScheme\string_iff\string_homological} & 8621 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aus55}
+M.~Auslander, \emph{On the dimension of modules and algebras (III): Global dimension}, Nagoya Math.\ J.\ \textbf{9} (1955), 67--77, \url{https://doi.org/10.1017/S0027763000023291}
+
+\bibitem{AB57}
+M.~Auslander and D.~A.~Buchsbaum, \emph{Homological dimension in local rings}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{85} (1957), no.~2, 390--405, \url{https://doi.org/10.1090/S0002-9947-1957-0086822-7}
+
+\bibitem{Bas62}
+H.~Bass, \emph{Injective dimension in Noetherian rings}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{102} (1962), no.~1, 18--29, \url{https://doi.org/10.1090/S0002-9947-1962-0138644-8}
+
+\bibitem{Bas63}
+H.~Bass, \emph{On the ubiquity of Gorenstein rings}, Math.\ Z.\ \textbf{82} (1963), no.~1, 8--28, \url{https://doi.org/10.1007/BF01112819}
+
+\bibitem{CET21}
+L.~W.~Christensen, S.~Estrada, and P.~Thompson, \emph{The stable category of Gorenstein flat sheaves on a noetherian scheme}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{149} (2021), no.~2, 525--538, \url{https://doi.org/10.1090/proc/15258}
+
+\bibitem{EE05}
+E.~Enochs and S.~Estrada, \emph{Relative homological algebra in the category of quasi-coherent sheaves}, Adv.\ Math.\ \textbf{194} (2005), no.~2, 284--295, \url{https://doi.org/10.1016/j.aim.2004.06.007}
+
+\bibitem{God58}
+R.~Godement, \emph{Topologie alg\'ebrique et th\'eorie des faisceaux}, Actualit\'es Sci.\ Indust., vol.~1252, Publ.\ Math.\ Univ.\ Strasbourg, vol.~13, Hermann, Paris, 1958.
+
+\bibitem{Gro57}
+A.~Grothendieck, \emph{Sur quelques points d'alg\`ebre homologique}, Tohoku Math.\ J.\ (2) \textbf{9} (1957), no.~2, 119--221, \url{https://doi.org/10.2748/tmj/1178244839}
+
+\bibitem{Har66}
+R.~Hartshorne, \emph{Residues and Duality}, Lecture Notes in Math., vol.~20, Springer-Verlag, Berlin--New York, 1966, \url{https://doi.org/10.1007/BFb0080482}
+
+\bibitem{Har67}
+R.~Hartshorne, \emph{Local Cohomology}, Lecture Notes in Math., vol.~41, Springer-Verlag, Berlin--New York, 1967, \url{https://doi.org/10.1007/BFb0073971}
+
+\bibitem{Har77}
+R.~Hartshorne, \emph{Algebraic Geometry}, Grad.\ Texts in Math., vol.~52, Springer-Verlag, New York--Heidelberg, 1977, \url{https://doi.org/10.1007/978-1-4757-3849-0}
+
+\bibitem{Jen72}
+C.~U.~Jensen, \emph{Les foncteurs d\'eriv\'es de $\varprojlim$ et leurs applications en th\'eorie des modules}, Lecture Notes in Math., vol.~254, Springer-Verlag, Berlin--New York, 1972, \url{https://doi.org/10.1007/BFb0058395}
+
+\bibitem{Kra05}
+H.~Krause, \emph{The stable derived category of a Noetherian scheme}, Compos.\ Math.\ \textbf{141} (2005), no.~5, 1128--1162, \url{https://doi.org/10.1112/S0010437X05001375}
+
+\bibitem{Lam64}
+J.~Lambek, \emph{A module is flat if and only if its character module is injective}, Canad.\ Math.\ Bull.\ \textbf{7} (1964), no.~2, 237--243, \url{https://doi.org/10.4153/CMB-1964-021-9}
+
+\bibitem{Mat89}
+H.~Matsumura, \emph{Commutative Ring Theory}, translated by M.~Reid, Cambridge Stud.\ Adv.\ Math., vol.~8, Cambridge Univ.\ Press, Cambridge, 1989, \url{https://doi.org/10.1017/CBO9781139171762}
+
+\bibitem{PS21}
+L.~Positselski and O.~M.~Schn\"urer, \emph{Unbounded derived categories of small and big modules: Is the natural functor fully faithful}, J.\ Pure Appl.\ Algebra \textbf{225} (2021), no.~11, Paper No.~106722, 23~pp., \url{https://doi.org/10.1016/j.jpaa.2021.106722}
+
+\bibitem{Sch12}
+Olaf Schnuerer, \emph{Injective dimension of $\mathcal{O}_X$-modules}, MathOverflow, November 18, 2012, \url{https://mathoverflow.net/questions/112786}
+
+\bibitem{Ser56}
+J.-P.~Serre, \emph{Sur la dimension homologique des anneaux et des modules noeth\'eriens}, Proceedings of the International Symposium on Algebraic Number Theory (Tokyo and Nikko, 1955), Science Council of Japan, Tokyo, 1956, pp.~175--189.
+
+\end{thebibliography}
+
+\end{document}

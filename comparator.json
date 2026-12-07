@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow112786.regularLocal_isDomain",
+    "Mathoverflow112786.regularLocal_injectiveDimension_le",
+    "Mathoverflow112786.regularLocal_projectiveDimension_le",
+    "Mathoverflow112786.regularLocal_residueField_projectiveDimension_eq",
+    "Mathoverflow112786.regularLocal_residueField_injectiveDimension_eq",
+    "Mathoverflow112786.isRegularLocalRing_iff_residueField_homological",
+    "Mathoverflow112786.regularLocal_isRegularRing",
+    "Mathoverflow112786.regularRing_injectiveDimension_le",
+    "Mathoverflow112786.regularRing_projectiveDimension_le",
+    "Mathoverflow112786.grothendieck_sheafCohomology_vanishing",
+    "Mathoverflow112786.grothendieck_flasque_resolution",
+    "Mathoverflow112786.skyscraperModule_injectiveDimension_eq",
+    "Mathoverflow112786.injectiveDimension_le_two_mul_krullDim",
+    "Mathoverflow112786.globalInjectiveDimension_bounds",
+    "Mathoverflow112786.mathoverflow_112786",
+    "Mathoverflow112786.globalInjectiveDimension_eq_zero_of_krullDim_zero",
+    "Mathoverflow112786.injectiveDimension_le_one_of_krullDim_le_one",
+    "Mathoverflow112786.globalInjectiveDimension_eq_one_of_krullDim_one",
+    "Mathoverflow112786.regularLocal_spec_injectiveDimension_le",
+    "Mathoverflow112786.regularLocal_spec_globalInjectiveDimension_eq_two",
+    "Mathoverflow112786.specInt_module_vs_abelian_globalInjectiveDimension",
+    "Mathoverflow112786.hasFlatResolutionLE_of_stalk_krullDim_le",
+    "Mathoverflow112786.hasFlatResolutionLE_of_krullDim_le",
+    "Mathoverflow112786.mathoverflow_112786_flat_resolution",
+    "Mathoverflow112786.isRegularScheme_iff_homological"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

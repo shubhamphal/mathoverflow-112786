@@ -1,0 +1,357 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-112786"
+  description: >-
+    Self-contained Lean 4 formalization answering MathOverflow question 112786 (posed by Olaf
+    Schnuerer, with a comment by Sandor Kovacs) on the injective and flat-resolution dimensions of
+    arbitrary (not necessarily quasi-coherent) sheaves of O_X-modules on a finite-dimensional
+    regular Noetherian scheme X: Auslander-Buchsbaum-Serre regularity, domain, localization, and
+    module-level global dimension theorems; Grothendieck vanishing, top-degree restriction
+    surjectivity, and flasque resolutions of length <= d on Noetherian spaces; exact skyscraper
+    injective dimension and the uniform upper bound injectiveDimension M <= 2 * d (with global
+    supremum in [d, 2 * d]) on X.Modules via Noetherian Ext filtration and Baer reduction; sharp
+    global injective dimensions 0 (dim X = 0), 1 (dim X = 1), max(d, 2 * d - 1) on Spec R for
+    regular local R (and exact 2 when dim R = 2), and 1 vs 2 on Mod(O_{Spec Z}) vs Ab(Spec Z);
+    sharp flat resolutions of length <= d; and equivalence of regularity with finite global
+    injective and flat-resolution dimensions on finite-dimensional Noetherian schemes.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.AC"
+    - "math.AG"
+  msc2020:
+    - "13D05"
+    - "14F06"
+    - "18G10"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: "Injective Dimension and Flat Resolutions of Sheaves of Modules on Regular Noetherian Schemes"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    location: "paper/mathoverflow_112786.pdf"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+    note: >-
+      Complete 24-page proof and exposition included in paper/mathoverflow_112786.tex and
+      paper/mathoverflow_112786.pdf with line-anchored correspondence to all 32 public declarations
+      in Mathoverflow112786.lean.
+  - id: "mathoverflow-112786"
+    type: "other"
+    title: "Injective dimension of O_X-modules"
+    authors:
+      - "Olaf Schnuerer"
+    location: "https://mathoverflow.net/questions/112786"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      MathOverflow question 112786 (asked November 18, 2012, with a comment by Sandor Kovacs on
+      May 5, 2019), asking whether every sheaf of O_X-modules (not assumed quasi-coherent) on a
+      finite-dimensional regular Noetherian scheme X has finite injective dimension in X.Modules and
+      whether every O_X-module admits a finite flat resolution (comparing with Hartshorne, Residues
+      and Duality, Proposition II.7.6 and Corollary II.7.14 in the quasi-coherent category).
+  - id: "https://doi.org/10.1017/S0027763000023291"
+    type: "article"
+    title: "On the dimension of modules and algebras (III): Global dimension"
+    authors:
+      - "M. Auslander"
+    location: "https://doi.org/10.1017/S0027763000023291"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1090/S0002-9947-1957-0086822-7"
+    type: "article"
+    title: "Homological dimension in local rings"
+    authors:
+      - "M. Auslander"
+      - "D. A. Buchsbaum"
+    location: "https://doi.org/10.1090/S0002-9947-1957-0086822-7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1090/S0002-9947-1962-0138644-8"
+    type: "article"
+    title: "Injective dimension in Noetherian rings"
+    authors:
+      - "H. Bass"
+    location: "https://doi.org/10.1090/S0002-9947-1962-0138644-8"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/BF01111609"
+    type: "article"
+    title: "On the ubiquity of Gorenstein rings"
+    authors:
+      - "H. Bass"
+    location: "https://doi.org/10.1007/BF01111609"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.2748/tmj/1178244839"
+    type: "article"
+    title: "Sur quelques points d'algebre homologique"
+    authors:
+      - "A. Grothendieck"
+    location: "https://doi.org/10.2748/tmj/1178244839"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/BFb0080482"
+    type: "book"
+    title: "Residues and Duality"
+    authors:
+      - "R. Hartshorne"
+    location: "https://doi.org/10.1007/BFb0080482"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/978-1-4757-3849-0"
+    type: "book"
+    title: "Algebraic Geometry"
+    authors:
+      - "R. Hartshorne"
+    location: "https://doi.org/10.1007/978-1-4757-3849-0"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.4153/CMB-1964-030-9"
+    type: "article"
+    title: "A module is flat if and only if its character module is injective"
+    authors:
+      - "J. Lambek"
+    location: "https://doi.org/10.4153/CMB-1964-030-9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1016/j.jalgebra.2020.11.001"
+    type: "article"
+    title: "Unbounded derived categories of small and big modules: Is the natural functor fully faithful?"
+    authors:
+      - "L. Positselski"
+      - "O. M. Schnuerer"
+    location: "https://doi.org/10.1016/j.jalgebra.2020.11.001"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete sorry-free universe-polymorphic formalization resolving both the injective-dimension
+    and the flat-resolution questions of MathOverflow 112786 on arbitrary sheaves of O_X-modules
+    over any finite-dimensional regular Noetherian scheme X, together with the full
+    Auslander-Buchsbaum-Serre and Serre localization theory, Grothendieck vanishing, top-degree
+    restriction surjectivity, and flasque resolutions on Noetherian spaces, exact skyscraper
+    injective dimension, the uniform 2 * d upper bound and [d, 2 * d] global bounds, exact global
+    injective dimensions 0 (dim X = 0), 1 (dim X = 1), max(d, 2 * d - 1) on Spec R for regular
+    local R (and exact 2 when dim R = 2), separation 1 vs 2 between Mod(O_{Spec Z}) and
+    Ab(Spec Z), sharp length-d flat resolutions, and the three-way homological characterization of
+    regularity on finite-dimensional Noetherian schemes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from MathOverflow question 112786 ("Injective dimension of O_X-modules") by
+        Olaf Schnuerer, with a comment by Sandor Kovacs; formalized from first principles on top of
+        Mathlib without sorry, native_decide, heartbeat overrides, or custom axioms, and audited
+        independently.
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Mathoverflow112786.lean and prepared
+    paper/mathoverflow_112786.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently verified on Lean v4.35.0-rc2 with warningAsError, full Mathlib standard linter
+    set, leanchecker external kernel replay, and official comparator check against standalone
+    Challenge.lean; all 25 exported theorems in Mathoverflow112786 (matching all 25 theorems in
+    Challenge.lean and comparator.json) use no axioms beyond propext, Classical.choice, and
+    Quot.sound.
+
+fidelity:
+  divergences: >-
+    All 7 public definitions and instances and all 25 public theorems in Mathoverflow112786.lean
+    match the statements in paper/mathoverflow_112786.pdf and Challenge.lean at arbitrary universe
+    level u without modification. Injective and projective dimensions take values in Mathlib's
+    WithBot (WithTop Nat) (equal to bot on zero objects and bounded above by ((n : Nat) : WithBot
+    (WithTop Nat)) when Ext^(n + 1) vanishes), scheme Krull dimension is Mathlib's
+    topologicalKrullDim X, flatness IsFlatModule M is stalkwise Module.Flat (X.presheaf.stalk x)
+    (X.Modules.stalk x M) (via schemeModuleStalkModule), and finite resolution predicates
+    HasFlasqueResolutionLE and HasFlatResolutionLE are stated directly by exact inductive steps
+    from short exact sequences.
+
+alignment:
+  definitions:
+    - source: "Section 1.1 (Regular scheme via regular local stalks)"
+      lean: "Mathoverflow112786.IsRegularScheme"
+      module: "Mathoverflow112786"
+      note: "Every local ring stalk X.presheaf.stalk x is an IsRegularLocalRing."
+    - source: "Section 1.1 (Finite topological Krull dimension of a scheme)"
+      lean: "Mathoverflow112786.HasFiniteKrullDim"
+      module: "Mathoverflow112786"
+      note: "Predicate topologicalKrullDim X != top."
+    - source: "Section 3.3 (Flasque resolution of length at most n)"
+      lean: "Mathoverflow112786.HasFlasqueResolutionLE"
+      module: "Mathoverflow112786"
+      note: "Inductive flasque-resolution length bound on abelian sheaves over a topological space X."
+    - source: "Section 4.1 (Skyscraper O_X-module at a point x)"
+      lean: "Mathoverflow112786.skyscraperModule"
+      module: "Mathoverflow112786"
+      note: "Direct-image O_X-module i_{x,*}(N) attached to an O_{X,x}-module N."
+    - source: "Section 4.1 (Canonical O_{X,x}-module structure on the stalk of an O_X-module)"
+      lean: "Mathoverflow112786.schemeModuleStalkModule"
+      module: "Mathoverflow112786"
+      note: "Instance equipping the abelian stalk of M : X.Modules at x with its O_{X,x}-module action."
+    - source: "Section 7.1 (Stalkwise flat sheaf of O_X-modules)"
+      lean: "Mathoverflow112786.IsFlatModule"
+      module: "Mathoverflow112786"
+      note: "Stalkwise flatness Module.Flat (X.presheaf.stalk x) at every point x : X."
+    - source: "Section 7.1 (Flat O_X-module resolution of length at most n)"
+      lean: "Mathoverflow112786.HasFlatResolutionLE"
+      module: "Mathoverflow112786"
+      note: "Inductive flat-resolution length bound in X.Modules via short exact sequences."
+  statements:
+    - source: "Theorem 2.2 (Every regular local ring is an integral domain)"
+      lean: "Mathoverflow112786.regularLocal_isDomain"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "IsDomain R for every commutative regular local ring R."
+    - source: "Theorem 2.6(1) (Local injective dimension bound <= d on a regular local ring)"
+      lean: "Mathoverflow112786.regularLocal_injectiveDimension_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension N <= d for every R-module N when ringKrullDim R <= d."
+    - source: "Theorem 2.6(1) (Local projective dimension bound <= d on a regular local ring)"
+      lean: "Mathoverflow112786.regularLocal_projectiveDimension_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "projectiveDimension M <= d for every R-module M when ringKrullDim R <= d."
+    - source: "Theorem 2.6(2) (Exact projective dimension d of the residue field)"
+      lean: "Mathoverflow112786.regularLocal_residueField_projectiveDimension_eq"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "projectiveDimension k = d for a regular local ring R of Krull dimension d."
+    - source: "Theorem 2.6(2) (Exact injective dimension d of the residue field)"
+      lean: "Mathoverflow112786.regularLocal_residueField_injectiveDimension_eq"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension k = d for a regular local ring R of Krull dimension d."
+    - source: "Theorem 2.7 (Serre-Bass homological characterization of regular local rings)"
+      lean: "Mathoverflow112786.isRegularLocalRing_iff_residueField_homological"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "Equivalence of IsRegularLocalRing R with finite projective or injective dimension of k."
+    - source: "Corollary 2.8 (Serre localization theorem for regular local rings)"
+      lean: "Mathoverflow112786.regularLocal_isRegularRing"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "Every commutative regular local ring R is an IsRegularRing."
+    - source: "Corollary 2.9 (Global injective dimension bound <= d on a regular ring)"
+      lean: "Mathoverflow112786.regularRing_injectiveDimension_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension N <= d for every A-module N over a regular ring A with ringKrullDim A <= d."
+    - source: "Corollary 2.9 (Global projective dimension bound <= d on a regular ring)"
+      lean: "Mathoverflow112786.regularRing_projectiveDimension_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "projectiveDimension M <= d for every A-module M over a regular ring A with ringKrullDim A <= d."
+    - source: "Theorem 3.4(2) (Grothendieck vanishing and top-degree restriction surjectivity)"
+      lean: "Mathoverflow112786.grothendieck_sheafCohomology_vanishing"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "H^q(X, F) = 0 for q >= d + 1 and H^d(X, F) -> H^d(U, F|_U) surjective on Noetherian X of dim <= d."
+    - source: "Corollary 3.5 (Flasque resolution of length at most d on a Noetherian space)"
+      lean: "Mathoverflow112786.grothendieck_flasque_resolution"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "HasFlasqueResolutionLE F d for every abelian sheaf F when topologicalKrullDim X <= d."
+    - source: "Corollary 4.2 (Exact injective dimension of a skyscraper O_X-module)"
+      lean: "Mathoverflow112786.skyscraperModule_injectiveDimension_eq"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension (skyscraperModule X x N) = injectiveDimension N for every O_{X,x}-module N."
+    - source: "Theorem 1.1(1) (Uniform injective dimension bound 2 * d on X.Modules)"
+      lean: "Mathoverflow112786.injectiveDimension_le_two_mul_krullDim"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension M <= 2 * d for all M : X.Modules on regular Noetherian X of dim <= d."
+    - source: "Theorem 1.1(2) (Two-sided global injective dimension bounds d <= D(X) <= 2 * d)"
+      lean: "Mathoverflow112786.globalInjectiveDimension_bounds"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "d <= iSup M, injectiveDimension M <= 2 * d on regular Noetherian X with topologicalKrullDim X = d."
+    - source: "Theorem 1.1(3) (Affirmative resolution of MathOverflow 112786)"
+      lean: "Mathoverflow112786.mathoverflow_112786"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension M != top for every M : X.Modules on a finite-dimensional regular Noetherian X."
+    - source: "Theorem 1.2(1) (Global injective dimension zero in Krull dimension zero)"
+      lean: "Mathoverflow112786.globalInjectiveDimension_eq_zero_of_krullDim_zero"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "iSup M, injectiveDimension M = 0 on regular Noetherian X with topologicalKrullDim X = 0."
+    - source: "Theorem 1.2(2) (Uniform injective dimension <= 1 in Krull dimension at most one)"
+      lean: "Mathoverflow112786.injectiveDimension_le_one_of_krullDim_le_one"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension M <= 1 for all M : X.Modules on regular Noetherian X of dim <= 1."
+    - source: "Theorem 1.2(2) (Exact global injective dimension one in Krull dimension one)"
+      lean: "Mathoverflow112786.globalInjectiveDimension_eq_one_of_krullDim_one"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "iSup M, injectiveDimension M = 1 on regular Noetherian X with topologicalKrullDim X = 1."
+    - source: "Theorem 1.2(3) (Refined max(d, 2 * d - 1) bound on Spec of a regular local ring)"
+      lean: "Mathoverflow112786.regularLocal_spec_injectiveDimension_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "injectiveDimension M <= max d (2 * d - 1) on (Spec R).Modules for regular local R of dim <= d."
+    - source: "Theorem 1.2(4) (Exact global injective dimension two on Spec R for dim R = 2)"
+      lean: "Mathoverflow112786.regularLocal_spec_globalInjectiveDimension_eq_two"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "iSup M, injectiveDimension M = 2 on (Spec R).Modules for regular local R of Krull dimension 2."
+    - source: "Theorem 1.2(5) (Strict separation 1 vs 2 between Mod(O_{Spec Z}) and Ab(Spec Z))"
+      lean: "Mathoverflow112786.specInt_module_vs_abelian_globalInjectiveDimension"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "Global injective dimension equals 1 on (Spec Z).Modules and 2 on abelian sheaves over Spec Z."
+    - source: "Theorem 1.3(1) (Flat resolution of length <= d under stalkwise Krull dimension <= d)"
+      lean: "Mathoverflow112786.hasFlatResolutionLE_of_stalk_krullDim_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "HasFlatResolutionLE M d for every M : X.Modules on regular X with all stalk Krull dims <= d."
+    - source: "Theorem 1.3(2) (Flat resolution of length <= d on regular Noetherian X of dim <= d)"
+      lean: "Mathoverflow112786.hasFlatResolutionLE_of_krullDim_le"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "HasFlatResolutionLE M d for every M : X.Modules on regular Noetherian X of dim <= d."
+    - source: "Theorem 1.3(2) (Finite flat resolution answer to MathOverflow 112786)"
+      lean: "Mathoverflow112786.mathoverflow_112786_flat_resolution"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "Existence of finite flat resolutions in X.Modules for every finite-dimensional regular Noetherian X."
+    - source: "Theorem 1.4 (Homological characterization of regularity on Noetherian schemes)"
+      lean: "Mathoverflow112786.isRegularScheme_iff_homological"
+      module: "Mathoverflow112786"
+      status: "proved"
+      note: "Equivalence of IsRegularScheme X with uniform finite injective and flat dimensions on X.Modules."
