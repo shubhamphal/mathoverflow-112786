@@ -195,7 +195,7 @@ private alias lNe := lt_of_le_of_ne
 private alias tUq := top_unique
 private alias cMn := cancel_mono
 private alias cEp := cancel_epi
-private alias sId := Sigma.ι_desc
+private alias sId := Sigma.ι_comp_desc
 private alias sHe := Sigma.hom_ext
 private alias mEx := CategoryTheory.ShortComplex.moduleCat_exact_iff
 private alias aEx := CategoryTheory.ShortComplex.ab_exact_iff
@@ -927,7 +927,7 @@ private lemma vf {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] 
   intro I
   refine WellFounded.induction
    (C := fun J : Ideal R ↦ ∀ i : ℕ, n ≤ i → Subsingleton (Ext k (mO R (R ⧸ J)) i))
-   (inferInstance : WellFoundedGT (Ideal R)).wf I fun J ih ↦ ?_
+   (wellFounded_gt : @WellFounded (Ideal R) (· > ·)) I fun J ih ↦ ?_
   by_cases t : J = ⊤
   · intro i _; subst t
     have hz : IsZero (mO R (R ⧸ (⊤ : Ideal R))) :=
@@ -1625,7 +1625,7 @@ theorem regularLocal_isRegularRing (R : Type u) [CommRing R] [IsRegularLocalRing
     refine ⟨1, ?_⟩
     rw [oSm, oSm]; exact (Submodule.Quotient.eq P).mpr hPmem
  let eR : (mO R (R ⧸ P)).localizedModule P.primeCompl ≃ₗ[R] ResidueField RP :=
-  ((equivShrink (LocalizedModule P.primeCompl (mO R (R ⧸ P)))).symm.linearEquiv R).trans
+  (Shrink.linearEquiv R (LocalizedModule P.primeCompl (mO R (R ⧸ P)))).trans
    (IsLocalizedModule.linearEquiv P.primeCompl
     (LocalizedModule.mkLinearMap P.primeCompl (R ⧸ P)) toRes)
  let eRP : (mO R (R ⧸ P)).localizedModule P.primeCompl ≃ₗ[RP] ResidueField RP :=
@@ -2122,7 +2122,7 @@ private lemma yz {X : TopCat.{u}} (U : Opens X) :
    · have hz := z5 U S.X₁ hx; exact ⟨fun g1 g2 _ ↦ hz.eq_of_tgt g1 g2⟩
   have _ : Epi S.g := hS.epi_g
   exact { exact := e, mono_f := a, epi_g := Functor.map_epi (zg U) S.g }
- have k : (zg U).PreservesHomology := ((zg U).exact_tfae.out 0 2).mp d
+ have k : (zg U).PreservesHomology := ((zg U).exact_tfae.out 1 3).mp d
  exact (zg U).preservesFiniteLimits_of_preservesHomology
 private def zd {X : TopCat.{u}} (U : Opens X) (F : zc X) : (zg U).obj (U.sheafRestrict.obj F) ⟶ F :=
  (zT U).counit.app F
@@ -3110,7 +3110,7 @@ private lemma wN {X : TopCat.{u}} {Y : Set X} (hY : IsClosed Y) : PreservesFinit
  (TopCat.Sheaf.pushforward AddCommGrpCat.{u} (zy Y)) := by
  let pf := TopCat.Sheaf.pushforward AddCommGrpCat.{u} (zy Y)
  have _ : pf.Additive := { map_add := rfl }; have o : pf.PreservesHomology := by
-  refine (pf.exact_tfae.out 0 2).mp fun S hS ↦ ?_
+  refine (pf.exact_tfae.out 1 3).mp fun S hS ↦ ?_
   have k : (S.map pf).Exact := by
    rw [TopCat.Sheaf.exact_iff_stalkFunctor_map_exact]; intro x; by_cases hx : x ∈ Y
    · let y : tO Y := ⟨x, hx⟩
@@ -3431,7 +3431,7 @@ private lemma qE (Z : TopCat.{u}) (z : Z) :
    { pt := aO (ULift.{u} ℤ)
      ι := { app := fun _ ↦ 𝟙 _, naturality := fun _ _ _ ↦ by simp [P0] } }
  intro a b hab; have d : zo Z z (a - b) = 0 := by rw [sSB, hab, sLf]
- have h1 : c ((zr P0 z).inv (a - b)) = 0 := ULift.ext _ _ d
+ have h1 : c ((zr P0 z).inv (a - b)) = 0 := ULift.ext d
  obtain ⟨W, e, n, hn⟩ := P0.exists_germ_eq ((zr P0 z).inv (a - b))
  have f : P0.germ W z e ≫ c = 𝟙 _ :=
   colimit.ι_desc (F := (oIn z).op ⋙ P0) _ (op (⟨W, e⟩ : OpenNhds z))
@@ -3563,7 +3563,7 @@ private lemma wo {Z : TopCat.{u}} (U V : Opens Z) (R : zc Z) (ι : R ⟶ zm V) [
      congr(($((tS (grothendieckTopology Z) P0).naturality (oL (lTp : W ≤ ⊤)).op)).hom ⟨1⟩).symm
     rw [hn]
     have Y : (⟨(k0 : ℤ)⟩ : ULift.{u} ℤ) = (k0 : ℤ) • (⟨1⟩ : ULift.{u} ℤ) :=
-     ULift.ext _ _ (mOn (k0 : ℤ)).symm
+     ULift.ext (mOn (k0 : ℤ)).symm
     rw [Y]; exact sZM ((tS (grothendieckTopology Z) P0).app (op W)).hom (k0 : ℤ) ⟨1⟩
    have hα_val : ∀ (z : Z) (hz : z ∈ W) (U0 : Opens (tO W)) (c : (⟨z, hz⟩ : tO W) ∈ U0) (m : ℤ),
     zo Z z ((sF z).map (α ≫ ιC).hom ((zx W (za (tO W)) hz).inv
@@ -3602,7 +3602,7 @@ private lemma wo {Z : TopCat.{u}} (U V : Opens Z) (R : zc Z) (ι : R ⟶ zm V) [
          v.symm).trans ((cA (zo Z z) h0).trans (mZ _)))
         exact (mul_eq_zero.mp h4).resolve_right E
        have h5 : (tS (grothendieckTopology (tO W)) PW).app (op U0) mU = 0 :=
-        (cA _ (show mU = 0 from ULift.ext _ _ hm0)).trans (mZ _)
+        (cA _ (show mU = 0 from ULift.ext hm0)).trans (mZ _)
        exact v.trans ((cA eS.inv ((cA _ h5).trans (mZ _))).trans (mZ eS.inv.hom))
      · exact ⟨fun g1 g2 _ ↦ (z5 W (za (tO W)) hz).eq_of_tgt g1 g2⟩
     exact mono_of_mono α ιC
@@ -3689,7 +3689,7 @@ private lemma vZ {Z : TopCat.{u}} (F : zc Z)
  {A B : Finset (Σ V : Opens Z, F.obj.obj (op V))} (h : A ⊆ B) :
  yI F h ≫ zz F B = zz F A :=
  sHe _ _ fun a ↦ by
-  dsimp only [yI, zz]; rw [Sigma.ι_desc_assoc, sId, sId]
+  dsimp only [yI, zz]; rw [Sigma.ι_comp_desc_assoc, sId, sId]
 private def y9 {Z : TopCat.{u}} (F : zc Z)
  {A B : Finset (Σ V : Opens Z, F.obj.obj (op V))} (h : A ⊆ B) :
  Limits.image (zz F A) ⟶ Limits.image (zz F B) :=
@@ -4673,9 +4673,9 @@ private instance jj (X : Scheme.{u}) : EnoughInjectives X.Modules where
       have : ∀ x : X, Injective (F x) := fun x ↦ wF X x _
       refine ⟨Pi.lift fun x ↦ Injective.factorThru (g ≫ Pi.π F x) f,
        Limits.Pi.hom_ext _ _ fun x ↦ by
-        rw [cAs, Pi.lift_π, Injective.comp_factorThru]⟩ }
+        rw [cAs, Pi.lift_comp_π, Injective.comp_factorThru]⟩ }
   have hι : Mono ι := (z2 ι).mpr fun x ↦ by
-   rw [aM]; intro a b hab; have e : ι ≫ Pi.π F x = ιx x := Pi.lift_π _ x
+   rw [aM]; intro a b hab; have e : ι ≫ Pi.π F x = ιx x := Pi.lift_comp_π _ x
    have c : ∀ m : M.presheaf.stalk x, (z6 X x _).hom (((ze X x).map (ιx x)) m) =
     (Injective.ι ((ze X x).obj M)) m := fun m ↦ by
     obtain ⟨V, i, m0, rfl⟩ := xG M.presheaf m; have h1 := sM V x i (ιx x).mapPresheaf m0
@@ -4783,7 +4783,7 @@ private lemma yc {C : Type*} [Category* C] [Abelian C] [EnoughInjectives C] [Has
    (yq (f i) S hS (Sigma.ι f i ≫ c)).mp ((h i).elim _ _)
   let g : ∐ f ⟶ S.X₂ := Sigma.desc fun i ↦ (hlift i).choose
   have hgc : g ≫ S.g = c := sHe _ _ fun i ↦ by
-   rw [Sigma.ι_desc_assoc, (hlift i).choose_spec]
+   rw [Sigma.ι_comp_desc_assoc, (hlift i).choose_spec]
   have h0 : (Ext.mk₀ c).comp hS.extClass (zAd 1) = 0 := by
    rw [← hgc, ← mKM, cA2 _ _ _ (zAd 1), hS.comp_extClass]; exact mZ ((Ext.mk₀ g).precomp Y (zAd 1))
   exact hc₀.symm.trans h0
@@ -5397,7 +5397,7 @@ private def wX {X : Scheme.{u}} (U : X.Opens) {ι : Type u} (f : ι → X.Module
     (PreservesCoproduct.iso G f).symm).isIso_hom
   apply (cEp σG).mp
   refine sHe _ _ fun i ↦ ?_
-  simp only [σG, G, Functor.comp_map, comp_zero, Sigma.ι_desc_assoc]
+  simp only [σG, G, Functor.comp_map, comp_zero, Sigma.ι_comp_desc_assoc]
   have b : (zF U).map ((rN U.ι).map (Sigma.ι f i)) ≫ zk U (∐ f) = zk U (f i) ≫ Sigma.ι f i :=
    (zS U).counit.naturality (Sigma.ι f i)
   change ((zF U).map ((Scheme.Modules.restrictFunctor U.ι).map (Sigma.ι f i)) ≫ zk U (∐ f)) ≫ _ = 0
@@ -5995,7 +5995,7 @@ private def y8.{w} {ι : Type w} [DecidableEq ι] (G : ι → AddCommGrpCat.{w})
  hom := Sigma.desc fun i ↦ aH (DirectSum.of (fun j ↦ G j) i)
  inv := aH (DirectSum.toAddMonoid fun i ↦ (Sigma.ι G i).hom)
  hom_inv_id := sHe _ _ fun i ↦ by
-  rw [Sigma.ι_desc_assoc, cId]; exact aX fun x ↦ tAm (fun j ↦ (Sigma.ι G j).hom) i x
+  rw [Sigma.ι_comp_desc_assoc, cId]; exact aX fun x ↦ tAm (fun j ↦ (Sigma.ι G j).hom) i x
  inv_hom_id := aX fun u ↦ DirectSum.induction_on u (mZ _)
   (fun i x ↦ by
    let h0 := Sigma.desc fun j ↦ aH (DirectSum.of (fun k ↦ G k) j)
@@ -6079,7 +6079,7 @@ private def wl {X : Scheme.{u}} [NoetherianSpace X]
      c.map (d i ≫ m j) a := by
      have hc : Sigma.ι (fun k ↦ c.obj (F k)) i ≫ e.hom ≫ c.map φ ≫ c.map (m j) =
       c.map (d i ≫ m j) := by
-      dsimp only [e, φ]; rw [iSh, pIv, iSc, ← c.map_comp, ← c.map_comp, Sigma.ι_desc_assoc]
+      dsimp only [e, φ]; rw [iSh, pIv, iSc, ← c.map_comp, ← c.map_comp, Sigma.ι_comp_desc_assoc]
      exact (cA (e.hom ≫ c.map φ ≫ c.map (m j))
       (tAm (fun k ↦ (Sigma.ι (fun l ↦ c.obj (F l)) k).hom) i a)).trans
       (cH hc a)
@@ -7908,7 +7908,7 @@ private lemma wM (T : zc (Spec (cO ℤ)).toTopCat) :
      DirectSum.induction_on w (by simp) (fun p a ↦ by
       have hc : Sigma.ι (fun k ↦ Fy.obj (G k)) p ≫ d.hom ≫ Fy.map φ ≫ Fy.map (pr r) =
        Fy.map (c p ≫ pr r) := by
-       dsimp only [d, φ]; rw [iSh, pIv, iSc, ← Fy.map_comp, ← Fy.map_comp, Sigma.ι_desc_assoc]
+       dsimp only [d, φ]; rw [iSh, pIv, iSc, ← Fy.map_comp, ← Fy.map_comp, Sigma.ι_comp_desc_assoc]
       have h1 : Fy.map (pr r) ((g.inv ≫ d.hom ≫ Fy.map φ) (DirectSum.of _ p a)) =
        Fy.map (c p ≫ pr r) a :=
        (cA (d.hom ≫ Fy.map φ ≫ Fy.map (pr r)) (tAm
